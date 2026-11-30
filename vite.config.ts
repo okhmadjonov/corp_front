@@ -8,5 +8,5 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   // strictPort: port band bo'lsa boshqasiga o'tib ketmaydi (aks holda CORS buziladi)
-  server: { port: 3000, strictPort: true },
+  server: { port: 8000, strictPort: true },
 })
