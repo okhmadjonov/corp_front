@@ -1,5 +1,5 @@
 import { CategoryTiles } from "@/features/home/CategoryTiles";
-import { InfoTiles } from "@/features/home/InfoTiles";
+// import { InfoTiles } from "@/features/home/InfoTiles";
 import { Lookbook } from "@/features/home/Lookbook";
 import { ProductRow } from "@/features/home/ProductRow";
 import { PromoBanner } from "@/features/home/PromoBanner";
@@ -25,9 +25,9 @@ export default function HomePage() {
         <Lookbook />
       </Section>
 
-      <Section title="Foydali ma'lumot">
+      {/* <Section title="Foydali ma'lumot">
         <InfoTiles />
-      </Section>
+      </Section> */}
 
       <Section title="Ommabop" moreTo="/clothes?sort=popular">
         <ProductRow kind="clothes" sort="popular" limit={4} />
