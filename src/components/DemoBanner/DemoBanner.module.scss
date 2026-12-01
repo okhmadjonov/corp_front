@@ -1,0 +1,45 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; // hamma narsadan ustida (modal ham), lekin bosib bo'lmaydi
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.text {
+  flex-shrink: 0;
+  font-size: clamp(56px, 11vw, 160px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(17, 17, 17, 0.07);
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.12);
+  animation: slide 22s linear infinite;
+}
+
+// o'ng chetdan (ekran tashqarisidan) chiqib, chap chetdan to'liq chiqib ketadi
+@keyframes slide {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+// harakatni o'chirgan foydalanuvchilarda — o'rtada qimirlamay turadi
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    justify-content: center;
+  }
+
+  .text {
+    animation: none;
+    white-space: normal;
+    text-align: center;
+  }
+}
