@@ -51,19 +51,18 @@
   background: $color-image-bg;
   border-radius: $radius;
 
-  &:hover .img {
+  &:hover .photo {
     transform: scale(1.05);
   }
 }
 
 .img {
-  display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
+}
+
+.photo {
   padding: 14px;
-  object-fit: contain;
-  mix-blend-mode: darken; // rasm foni (oq yoki kulrang) plitka foniga singib ketadi
-  transition: transform 0.4s;
 }
 
 @media (max-width: $bp-tablet) {

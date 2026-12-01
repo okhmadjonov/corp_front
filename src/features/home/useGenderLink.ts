@@ -4,7 +4,7 @@ import { catalogApi } from "@/api/catalog";
 export type GenderKey = "women" | "men" | "kids";
 
 // backend seed.py dagi nomlar
-const GENDER_NAMES: Record<GenderKey, string> = {
+export const GENDER_NAMES: Record<GenderKey, string> = {
   women: "Ayollar",
   men: "Erkaklar",
   kids: "Bolalar",

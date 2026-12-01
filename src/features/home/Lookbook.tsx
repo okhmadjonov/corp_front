@@ -1,20 +1,25 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { kidsImages, menImages, womenImages } from "./images";
+import { HomePhoto } from "./HomePhoto";
+import { useHomeImages } from "./useHomeImages";
 import { type GenderKey, useGenderLink } from "./useGenderLink";
 import styles from "./Lookbook.module.scss";
 
-const TABS: { key: GenderKey; label: string; images: string[] }[] = [
-  { key: "women", label: "Ayollar", images: womenImages },
-  { key: "men", label: "Erkaklar", images: menImages },
-  { key: "kids", label: "Bolalar", images: kidsImages },
+const TABS: { key: GenderKey; label: string }[] = [
+  { key: "women", label: "Ayollar" },
+  { key: "men", label: "Erkaklar" },
+  { key: "kids", label: "Bolalar" },
 ];
 
-/** Jins bo'yicha tablar va gorizontal aylantiriladigan rasm lentasi */
+const PLACEHOLDERS = 6; // rasm hali yo'q bo'lsa — shuncha shimmer
+
+/** Jins bo'yicha tablar va gorizontal lenta: bazadagi eng yangi kiyimlar (yo'q bo'lsa shimmer) */
 export function Lookbook() {
   const [active, setActive] = useState<GenderKey>("women");
   const genderLink = useGenderLink();
+  const images = useHomeImages();
   const tab = TABS.find((t) => t.key === active)!;
+  const list = images[tab.key];
 
   return (
     <div>
@@ -34,16 +39,27 @@ export function Lookbook() {
       </div>
 
       <div className={styles.strip} role="tabpanel">
-        {tab.images.map((src, i) => (
-          <Link
-            key={src}
-            to={genderLink(tab.key)}
-            className={styles.item}
-            aria-label={`${tab.label} kiyimlari, ${i + 1}-rasm`}
-          >
-            <img src={src} alt="" loading="lazy" className={styles.img} />
-          </Link>
-        ))}
+        {list.length
+          ? list.map((image) => (
+              <Link key={image.to} to={image.to} className={styles.item} aria-label={image.alt}>
+                <HomePhoto
+                  src={image.src}
+                  alt={image.alt}
+                  className={styles.img}
+                  imgClassName={styles.photo}
+                />
+              </Link>
+            ))
+          : Array.from({ length: PLACEHOLDERS }, (_, i) => (
+              <Link
+                key={i}
+                to={genderLink(tab.key)}
+                className={styles.item}
+                aria-label={`${tab.label} kiyimlari`}
+              >
+                <HomePhoto className={styles.img} />
+              </Link>
+            ))}
       </div>
     </div>
   );

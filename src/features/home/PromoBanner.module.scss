@@ -83,12 +83,13 @@
 }
 
 .img {
-  display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
+  border-radius: $radius;
+}
+
+.photo {
   padding: 10px;
-  object-fit: contain;
-  mix-blend-mode: darken; // rasm foni ramka foniga singib ketadi
 }
 
 @media (max-width: $bp-tablet) {

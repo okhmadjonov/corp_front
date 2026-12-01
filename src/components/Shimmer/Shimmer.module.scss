@@ -1,0 +1,29 @@
+@use "@/styles/variables" as *;
+
+.shimmer {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    $color-image-bg 0%,
+    #fff 50%,
+    $color-image-bg 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: $radius;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

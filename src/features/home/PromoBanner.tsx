@@ -1,14 +1,13 @@
 import { Link } from "react-router-dom";
-import { kidsImages, menImages, pick, womenImages } from "./images";
+import { HomePhoto } from "./HomePhoto";
+import { pick, useHomeImages } from "./useHomeImages";
 import styles from "./PromoBanner.module.scss";
 
-/** Keng e'lon banneri: chapda matn, o'ngda 3 ta rasm kollaji */
+/** Keng e'lon banneri: chapda matn, o'ngda 3 ta rasm kollaji (bazadan; yo'q bo'lsa shimmer) */
 export function PromoBanner() {
-  const collage = [
-    pick(womenImages, 2),
-    pick(menImages, 2),
-    pick(kidsImages, 5),
-  ].filter((src): src is string => Boolean(src));
+  const images = useHomeImages();
+  // plitkalardagidan boshqa rasmlar (1-o'rindagi); kam bo'lsa boshidan aylanadi
+  const collage = [pick(images.women, 1), pick(images.men, 1), pick(images.kids, 1)];
 
   return (
     <section className={styles.banner}>
@@ -30,9 +29,9 @@ export function PromoBanner() {
       </div>
 
       <div className={styles.collage} aria-hidden="true">
-        {collage.map((src, i) => (
+        {collage.map((image, i) => (
           <span key={i} className={styles.frame}>
-            <img src={src} alt="" loading="lazy" className={styles.img} />
+            <HomePhoto src={image?.src} className={styles.img} imgClassName={styles.photo} />
           </span>
         ))}
       </div>
