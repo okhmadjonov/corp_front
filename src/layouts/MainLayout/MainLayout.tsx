@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { FiHeart, FiSearch, FiUser } from "react-icons/fi";
 import { Button } from "@/components/Button/Button";
 import { useAuth } from "@/features/auth/useAuth";
+import logo from "@/assets/logo.svg";
 import styles from "./MainLayout.module.scss";
 
 function SearchForm({ onDone }: { onDone?: () => void }) {
@@ -91,7 +92,7 @@ export default function MainLayout() {
       <header className={styles.header}>
         <div className={styles.inner}>
           <Link to="/" className={styles.logo} onClick={close}>
-            CORP
+            <img src={logo} alt="sololearn.uz" />
           </Link>
 
           <div
@@ -180,7 +181,7 @@ export default function MainLayout() {
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
             <Link to="/" className={styles.logo}>
-              CORP
+              <img src={logo} alt="sololearn.uz" />
             </Link>
             <p>
               Ayollar, erkaklar va bolalar uchun tayyor kiyimlar hamda ularni

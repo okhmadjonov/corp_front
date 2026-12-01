@@ -89,6 +89,14 @@
   color: #fff;
   background: transparent;
   border-color: rgba(255, 255, 255, 0.4);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  /* Button'ning secondary hover'i fonni oq qiladi -> yozuv qora bo'lsin */
+  &:hover:not(:disabled) {
+    color: $color-text;
+    background: #fff;
+    border-color: #fff;
+  }
 }
 
 /* ---------- 2-qavat: logo + menyu ---------- */
@@ -114,10 +122,15 @@
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 3px;
+  display: flex;
+  flex-shrink: 0;
   text-decoration: none;
+
+  img {
+    display: block;
+    height: 34px;
+    width: auto;
+  }
 }
 
 .menu {
