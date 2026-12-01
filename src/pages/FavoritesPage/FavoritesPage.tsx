@@ -1,16 +1,24 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { FiAlertCircle, FiHeart } from "react-icons/fi";
 import { favoritesApi, type FavoriteKind } from "@/api/favorites";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
+import { Button } from "@/components/Button/Button";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
+import { ProductGridSkeleton } from "@/components/ProductGridSkeleton/ProductGridSkeleton";
+import { StateMessage } from "@/components/StateMessage/StateMessage";
+import { clothesCardProps, patternCardProps } from "@/features/catalog/cardProps";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
+import { useFavorites } from "@/features/favorites/useFavorites";
 import { getErrorMessage } from "@/utils/errors";
-import { formatPrice } from "@/utils/format";
-import catalog from "@/pages/CatalogPage.module.scss";
+import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "./FavoritesPage.module.scss";
 
 export default function FavoritesPage() {
-  const [tab, setTab] = useState<FavoriteKind>("clothes");
+  const [params, setParams] = useSearchParams();
+  const tab: FavoriteKind = params.get("tab") === "patterns" ? "patterns" : "clothes";
+  const { ids } = useFavorites();
+  useDocumentTitle("Sevimlilar");
 
   const clothes = useQuery({
     queryKey: ["favorites", "clothes"],
@@ -24,78 +32,64 @@ export default function FavoritesPage() {
   });
 
   const current = tab === "clothes" ? clothes : patterns;
-  const empty =
-    !current.isLoading && !current.error && current.data?.length === 0;
+  const counts = { clothes: ids?.clothes_ids.length, patterns: ids?.pattern_ids.length };
 
   return (
-    <div className={catalog.page}>
-      <h1 className={catalog.title}>Sevimlilar</h1>
+    <div className={styles.page}>
+      <Breadcrumbs items={[{ label: "Bosh sahifa", to: "/" }, { label: "Sevimlilar" }]} />
+      <h1 className={styles.title}>Sevimlilar</h1>
 
-      <div className={styles.tabs}>
-        <button
-          type="button"
-          className={
-            tab === "clothes" ? `${styles.tab} ${styles.active}` : styles.tab
-          }
-          onClick={() => setTab("clothes")}
-        >
-          Kiyimlar
-        </button>
-        <button
-          type="button"
-          className={
-            tab === "patterns" ? `${styles.tab} ${styles.active}` : styles.tab
-          }
-          onClick={() => setTab("patterns")}
-        >
-          Patternlar
-        </button>
+      <div className={styles.tabs} role="tablist">
+        {(["clothes", "patterns"] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            className={tab === k ? `${styles.tab} ${styles.active}` : styles.tab}
+            onClick={() => setParams(k === "clothes" ? {} : { tab: k }, { replace: true })}
+          >
+            {k === "clothes" ? "Kiyimlar" : "Patternlar"}
+            {counts[k] !== undefined && <span className={styles.count}>{counts[k]}</span>}
+          </button>
+        ))}
       </div>
 
-      {current.error && (
-        <div className={catalog.error}>{getErrorMessage(current.error)}</div>
+      {current.isLoading ? (
+        <ProductGridSkeleton className={styles.grid} count={4} />
+      ) : current.error ? (
+        <StateMessage
+          icon={FiAlertCircle}
+          title="Yuklab bo'lmadi"
+          text={getErrorMessage(current.error)}
+          action={
+            <Button variant="secondary" onClick={() => current.refetch()}>
+              Qayta urinish
+            </Button>
+          }
+        />
+      ) : current.data?.length === 0 ? (
+        <StateMessage
+          icon={FiHeart}
+          title={tab === "clothes" ? "Sevimli kiyimlar yo'q" : "Sevimli patternlar yo'q"}
+          text="Yoqqan mahsulotdagi yurakcha belgisini bosing — u shu yerda saqlanadi."
+          action={
+            <Link to={tab === "clothes" ? "/clothes" : "/patterns"} className={styles.cta}>
+              {tab === "clothes" ? "Kiyimlarni ko'rish" : "Patternlarni ko'rish"}
+            </Link>
+          }
+        />
+      ) : (
+        <div className={styles.grid}>
+          {tab === "clothes"
+            ? clothes.data?.map((c) => (
+                <ProductCard key={c.id} {...clothesCardProps(c)} action={<FavoriteButton kind="clothes" id={c.id} />} />
+              ))
+            : patterns.data?.map((p) => (
+                <ProductCard key={p.id} {...patternCardProps(p)} action={<FavoriteButton kind="patterns" id={p.id} />} />
+              ))}
+        </div>
       )}
-      {current.isLoading && <p className={catalog.info}>Yuklanmoqda...</p>}
-      {empty && (
-        <p className={catalog.info}>
-          Hali hech narsa qo'shilmagan.{" "}
-          <Link to={tab === "clothes" ? "/clothes" : "/patterns"}>
-            Ko'rib chiqish
-          </Link>
-        </p>
-      )}
-
-      <div className={catalog.grid}>
-        {tab === "clothes" &&
-          clothes.data?.map((c) => (
-            <ProductCard
-              key={c.id}
-              to={`/clothes/${c.slug}`}
-              image={c.main_thumb ?? c.main_image}
-              title={c.name}
-              brand={c.brand}
-              meta={`${c.gender.name} · ${c.season.name}`}
-              price={
-                c.min_price ? formatPrice(c.min_price) : "Narx ko'rsatilmagan"
-              }
-              action={<FavoriteButton kind="clothes" id={c.id} />}
-            />
-          ))}
-
-        {tab === "patterns" &&
-          patterns.data?.map((p) => (
-            <ProductCard
-              key={p.id}
-              to={`/patterns/${p.slug}`}
-              image={p.preview_thumb ?? p.preview_image}
-              title={p.name}
-              brand={p.brand}
-              meta={`${p.gender.name} · ${p.season.name}`}
-              price={formatPrice(p.price)}
-              action={<FavoriteButton kind="patterns" id={p.id} />}
-            />
-          ))}
-      </div>
     </div>
   );
 }

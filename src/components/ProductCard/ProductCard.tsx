@@ -11,34 +11,30 @@ interface Props {
   brand?: string | null;
   meta?: string;
   price?: string;
+  /** narx yo'q bo'lsa kulrang matn */
+  priceMuted?: boolean;
   action?: ReactNode;
-  /** Rasm ustidagi belgi, masalan "Yangi" */
+  /** rasm ustidagi belgi, masalan "Yangi" */
   badge?: string;
+  priority?: boolean;
 }
 
-export function ProductCard({
-  to,
-  image,
-  title,
-  brand,
-  meta,
-  price,
-  action,
-  badge,
-}: Props) {
+export function ProductCard({ to, image, title, brand, meta, price, priceMuted, action, badge, priority }: Props) {
   return (
-    <div className={styles.card}>
-      {badge && <span className={styles.badge}>{badge}</span>}
+    <article className={styles.card}>
       <Link to={to} className={styles.link}>
-        <SmartImage src={image ? mediaUrl(image) : null} alt={title} />
+        <div className={styles.media}>
+          <SmartImage src={image ? mediaUrl(image) : null} alt={title} contain priority={priority} />
+          {badge && <span className={styles.badge}>{badge}</span>}
+        </div>
         <div className={styles.body}>
           {brand && <span className={styles.brand}>{brand}</span>}
           <h3 className={styles.title}>{title}</h3>
           {meta && <span className={styles.meta}>{meta}</span>}
-          {price && <span className={styles.price}>{price}</span>}
+          {price && <span className={`${styles.price} ${priceMuted ? styles.muted : ""}`}>{price}</span>}
         </div>
       </Link>
       {action && <div className={styles.action}>{action}</div>}
-    </div>
+    </article>
   );
 }

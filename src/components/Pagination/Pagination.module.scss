@@ -2,13 +2,76 @@
 
 .wrap {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 14px;
+  margin-top: 40px;
 }
 
+.info {
+  font-size: 13px;
+  color: var(--muted);
+
+  b {
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nav,
 .page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
   font-size: 14px;
-  color: $color-muted;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--text);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  @include mobile-down {
+    min-width: 38px;
+    height: 38px;
+  }
+}
+
+.current {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ellipsis {
+  align-self: center;
+  padding: 0 4px;
+  color: var(--muted);
 }

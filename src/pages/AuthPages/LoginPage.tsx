@@ -1,23 +1,24 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
+import { FiAlertCircle, FiInfo } from "react-icons/fi";
+import { Button } from "@/components/Button/Button";
 import { FullPageLoader } from "@/components/FullPageLoader/FullPageLoader";
+import { PasswordInput } from "@/components/PasswordInput/PasswordInput";
 import { useAuth } from "@/features/auth/useAuth";
 import { getErrorMessage } from "@/utils/errors";
+import { useDocumentTitle } from "@/utils/useDocumentTitle";
+import { authReason, redirectTarget, type AuthState } from "./authRedirect";
 import styles from "./AuthPage.module.scss";
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const fromLoc = (
-    location.state as {
-      from?: { pathname: string; search?: string; hash?: string };
-    } | null
-  )?.from;
-  const from = fromLoc
-    ? `${fromLoc.pathname}${fromLoc.search ?? ""}${fromLoc.hash ?? ""}`
-    : "/";
+  const state = location.state as AuthState | null;
+  const from = redirectTarget(state);
+  const reason = authReason(state);
+  useDocumentTitle("Kirish");
 
   const [loginValue, setLoginValue] = useState("");
   const [password, setPassword] = useState("");
@@ -35,11 +36,7 @@ export default function LoginPage() {
       await login(loginValue.trim(), password);
       navigate(from, { replace: true });
     } catch (err) {
-      if (isAxiosError(err) && err.response?.status === 401) {
-        setError("Login yoki parol noto'g'ri");
-      } else {
-        setError(getErrorMessage(err));
-      }
+      setError(isAxiosError(err) && err.response?.status === 401 ? "Login yoki parol noto'g'ri" : getErrorMessage(err));
     } finally {
       setSubmitting(false);
     }
@@ -47,8 +44,18 @@ export default function LoginPage() {
 
   return (
     <div className={styles.page}>
-      <form className={styles.card} onSubmit={onSubmit}>
-        <h1 className={styles.title}>Kirish</h1>
+      <form className={styles.card} onSubmit={onSubmit} noValidate={false}>
+        <div className={styles.head}>
+          <h1 className={styles.title}>Kirish</h1>
+          <p className={styles.subtitle}>Akkauntingizga kiring</p>
+        </div>
+
+        {reason && (
+          <div className={styles.info} role="status">
+            <FiInfo aria-hidden="true" />
+            {reason}
+          </div>
+        )}
 
         <label className={styles.field}>
           <span>Login</span>
@@ -56,6 +63,8 @@ export default function LoginPage() {
             value={loginValue}
             onChange={(e) => setLoginValue(e.target.value)}
             autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
             autoFocus
             required
           />
@@ -63,23 +72,25 @@ export default function LoginPage() {
 
         <label className={styles.field}>
           <span>Parol</span>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
+          <PasswordInput value={password} onChange={setPassword} autoComplete="current-password" required />
         </label>
 
-        {error && <div className={styles.error}>{error}</div>}
+        {error && (
+          <div className={styles.error} role="alert">
+            <FiAlertCircle aria-hidden="true" />
+            {error}
+          </div>
+        )}
 
-        <button className={styles.button} type="submit" disabled={submitting}>
+        <Button type="submit" size="lg" block loading={submitting}>
           {submitting ? "Kirilmoqda..." : "Kirish"}
-        </button>
+        </Button>
 
         <p className={styles.switch}>
-          Akkauntingiz yo'qmi? <Link to="/register">Ro'yxatdan o'tish</Link>
+          Akkauntingiz yo'qmi?{" "}
+          <Link to="/register" state={state}>
+            Ro'yxatdan o'tish
+          </Link>
         </p>
       </form>
     </div>

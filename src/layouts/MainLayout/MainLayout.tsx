@@ -1,191 +1,214 @@
-import { useState, type FormEvent } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { FiHeart, FiSearch, FiUser } from "react-icons/fi";
-import { Button } from "@/components/Button/Button";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import {
+  FiArrowUp,
+  FiChevronDown,
+  FiGrid,
+  FiHeart,
+  FiHome,
+  FiLogOut,
+  FiMenu,
+  FiSearch,
+  FiUser,
+  FiX,
+} from "react-icons/fi";
+import { TbHanger, TbScissors } from "react-icons/tb";
+import { catalogApi } from "@/api/catalog";
+import { Drawer } from "@/components/Drawer/Drawer";
+import { ToastProvider } from "@/components/Toast/ToastProvider";
 import { useAuth } from "@/features/auth/useAuth";
+import { useFavorites } from "@/features/favorites/useFavorites";
+import { SearchBox } from "@/features/search/SearchBox";
 import logo from "@/assets/logo.svg";
+import logoWhite from "@/assets/logo-white.svg";
 import styles from "./MainLayout.module.scss";
 
-function SearchForm({ onDone }: { onDone?: () => void }) {
-  const navigate = useNavigate();
-  const [q, setQ] = useState("");
+const NAV = [
+  { to: "/", label: "Bosh sahifa", end: true },
+  { to: "/clothes", label: "Kiyimlar" },
+  { to: "/patterns", label: "Patternlar" },
+];
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const value = q.trim();
-    navigate(value ? `/clothes?q=${encodeURIComponent(value)}` : "/clothes");
-    onDone?.();
-  };
-
+/** Root marshrut: bildirishnomalar va scroll tiklanishi butun sayt uchun */
+export default function MainLayout() {
   return (
-    <form className={styles.search} role="search" onSubmit={submit}>
-      <input
-        type="search"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Qidirish…"
-        aria-label="Kiyimlarni qidirish"
-      />
-      <button type="submit" aria-label="Qidirish">
-        <FiSearch aria-hidden="true" />
-      </button>
-    </form>
+    <ToastProvider>
+      <ScrollRestoration />
+      <Shell />
+    </ToastProvider>
   );
 }
 
-export default function MainLayout() {
+function Shell() {
   const { user, loading, logout } = useAuth();
-  const [open, setOpen] = useState(false);
+  const { count: favCount } = useFavorites();
+  const location = useLocation();
 
-  const close = () => setOpen(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [showTop, setShowTop] = useState(false);
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    isActive ? `${styles.link} ${styles.active}` : styles.link;
+  // sahifa almashsa menyu va qidiruv yopiladi (render paytida — effektsiz)
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }
 
-  // sessiya tekshirilayotganda "Kirish" tugmasi miltillamasin
-  const authLinks = loading ? null : user ? (
-    <>
-      <Link to="/profile" className={styles.topLink} onClick={close}>
-        {user.full_name}
-      </Link>
-      <Button
-        size="sm"
-        variant="secondary"
-        onClick={() => {
-          close();
-          logout();
-        }}
-      >
-        Chiqish
-      </Button>
-    </>
-  ) : (
-    <>
-      <Link to="/login" className={styles.topLink} onClick={close}>
-        Kirish
-      </Link>
-      <span className={styles.sep} aria-hidden="true">
-        /
-      </span>
-      <Link to="/register" className={styles.topLink} onClick={close}>
-        Ro'yxatdan o'tish
-      </Link>
-    </>
-  );
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 4);
+      setShowTop(window.scrollY > 900);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const genders = useQuery({
+    queryKey: ["catalog", "genders"],
+    queryFn: catalogApi.genders,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const navClass = ({ isActive }: { isActive: boolean }) =>
+    isActive ? `${styles.navLink} ${styles.navActive}` : styles.navLink;
 
   return (
     <div className={styles.shell}>
-      {/* 1-qavat: ingichka yuqori panel (faqat desktop) */}
-      <div className={styles.topbar}>
-        <div className={styles.topInner}>
-          <span className={styles.tagline}>
-            Tayyor kiyimlar va tikish uchun andozalar
-          </span>
-          <div className={styles.topRight}>
-            <SearchForm />
-            <div className={styles.auth}>{authLinks}</div>
-          </div>
-        </div>
-      </div>
+      <a href="#main" className={styles.skip}>
+        Asosiy qismga o'tish
+      </a>
 
-      {/* 2-qavat: logo + menyu (sticky) */}
-      <header className={styles.header}>
+      {/* ---------- sarlavha ---------- */}
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
         <div className={styles.inner}>
-          <Link to="/" className={styles.logo} onClick={close}>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${styles.burger}`}
+            onClick={() => setMenuOpen(true)}
+            aria-label="Menyuni ochish"
+          >
+            <FiMenu aria-hidden="true" />
+          </button>
+
+          <Link to="/" className={styles.logo} aria-label="sololearn.uz — bosh sahifa">
             <img src={logo} alt="sololearn.uz" />
           </Link>
 
-          <div
-            className={open ? `${styles.menu} ${styles.menuOpen}` : styles.menu}
-          >
-            <div className={styles.mobileOnly}>
-              <SearchForm onDone={close} />
-            </div>
+          <nav className={styles.nav} aria-label="Asosiy menyu">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.end} className={navClass}>
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
 
-            <nav className={styles.nav}>
-              <NavLink to="/" end className={linkClass} onClick={close}>
-                Bosh sahifa
-              </NavLink>
-              <NavLink to="/clothes" className={linkClass} onClick={close}>
-                Kiyimlar
-              </NavLink>
-              <NavLink to="/patterns" className={linkClass} onClick={close}>
-                Patternlar
-              </NavLink>
-              {user && (
-                <NavLink to="/favorites" className={linkClass} onClick={close}>
-                  Sevimlilar
-                </NavLink>
-              )}
-            </nav>
-
-            <div className={`${styles.actions} ${styles.mobileOnly}`}>
-              {authLinks}
-            </div>
+          <div className={styles.search}>
+            <SearchBox />
           </div>
 
           <div className={styles.icons}>
-            {user && (
-              <Link
-                to="/favorites"
-                className={styles.iconBtn}
-                aria-label="Sevimlilar"
-                onClick={close}
-              >
-                <FiHeart aria-hidden="true" />
-              </Link>
-            )}
-            <Link
-              to={user ? "/profile" : "/login"}
-              className={styles.iconBtn}
-              aria-label={user ? "Profil" : "Kirish"}
-              onClick={close}
-            >
-              <FiUser aria-hidden="true" />
-            </Link>
-
             <button
               type="button"
-              className={styles.burger}
-              aria-label="Menyu"
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
+              className={`${styles.iconBtn} ${styles.searchToggle}`}
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label={searchOpen ? "Qidiruvni yopish" : "Qidirish"}
+              aria-expanded={searchOpen}
             >
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                {open ? (
-                  <path
-                    d="M5 5l14 14M19 5L5 19"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                ) : (
-                  <path
-                    d="M4 7h16M4 12h16M4 17h16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                )}
-              </svg>
+              {searchOpen ? <FiX aria-hidden="true" /> : <FiSearch aria-hidden="true" />}
             </button>
+
+            <Link
+              to="/favorites"
+              className={`${styles.iconBtn} ${styles.hideMobile}`}
+              aria-label={favCount ? `Sevimlilar (${favCount})` : "Sevimlilar"}
+              title="Sevimlilar"
+            >
+              <FiHeart aria-hidden="true" />
+              {favCount > 0 && <span className={styles.count}>{favCount > 99 ? "99+" : favCount}</span>}
+            </Link>
+
+            {!loading &&
+              (user ? (
+                <UserMenu name={user.full_name} login={user.login} onLogout={logout} />
+              ) : (
+                <Link to="/login" className={styles.loginLink}>
+                  <FiUser aria-hidden="true" />
+                  <span>Kirish</span>
+                </Link>
+              ))}
           </div>
         </div>
+
+        {searchOpen && (
+          <div className={styles.mobileSearch}>
+            <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
+          </div>
+        )}
       </header>
 
-      <main className={styles.main}>
+      {/* ---------- telefon menyusi ---------- */}
+      <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} title="Menyu" side="left">
+        <nav className={styles.drawerNav} aria-label="Menyu">
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className={navClass}>
+              {n.label}
+            </NavLink>
+          ))}
+          {genders.data && genders.data.length > 0 && (
+            <>
+              <span className={styles.drawerTitle}>Kim uchun</span>
+              {genders.data.map((g) => (
+                <Link key={g.id} to={`/clothes?gender=${g.id}`} className={styles.navLink}>
+                  {g.name}
+                </Link>
+              ))}
+            </>
+          )}
+          <span className={styles.drawerTitle}>Akkaunt</span>
+          {user ? (
+            <>
+              <NavLink to="/profile" className={navClass}>
+                Profil
+              </NavLink>
+              <NavLink to="/favorites" className={navClass}>
+                Sevimlilar {favCount > 0 && <span className={styles.inlineCount}>{favCount}</span>}
+              </NavLink>
+              <button type="button" className={styles.navLink} onClick={logout}>
+                Chiqish
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={navClass}>
+                Kirish
+              </NavLink>
+              <NavLink to="/register" className={navClass}>
+                Ro'yxatdan o'tish
+              </NavLink>
+            </>
+          )}
+        </nav>
+      </Drawer>
+
+      <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />
       </main>
 
+      {/* ---------- footer ---------- */}
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <div className={styles.footerBrand}>
-            <Link to="/" className={styles.logo}>
-              <img src={logo} alt="sololearn.uz" />
+            <Link to="/" className={styles.footerLogo}>
+              <img src={logoWhite} alt="sololearn.uz" />
             </Link>
             <p>
-              Ayollar, erkaklar va bolalar uchun tayyor kiyimlar hamda ularni
-              o'zingiz tikishingiz uchun andozalar.
+              Ayollar, erkaklar va bolalar uchun tayyor kiyimlar hamda ularni o'zingiz tikishingiz uchun
+              andozalar katalogi.
             </p>
           </div>
 
@@ -193,8 +216,19 @@ export default function MainLayout() {
             <h4>Katalog</h4>
             <Link to="/clothes">Kiyimlar</Link>
             <Link to="/patterns">Patternlar</Link>
-            <Link to="/clothes?sort=popular">Ommabop</Link>
+            <Link to="/clothes?sort=popular">Ommabop kiyimlar</Link>
           </div>
+
+          {genders.data && genders.data.length > 0 && (
+            <div className={styles.footerCol}>
+              <h4>Kim uchun</h4>
+              {genders.data.map((g) => (
+                <Link key={g.id} to={`/clothes?gender=${g.id}`}>
+                  {g.name}
+                </Link>
+              ))}
+            </div>
+          )}
 
           <div className={styles.footerCol}>
             <h4>Akkaunt</h4>
@@ -212,10 +246,119 @@ export default function MainLayout() {
           </div>
         </div>
 
-        <div className={styles.copy}>
-          © {new Date().getFullYear()} Corp. Barcha huquqlar himoyalangan.
-        </div>
+        <div className={styles.copy}>© {new Date().getFullYear()} sololearn.uz</div>
       </footer>
+
+      {/* ---------- telefondagi pastki menyu ---------- */}
+      <nav className={styles.bottomNav} aria-label="Tezkor menyu">
+        <NavLink to="/" end className={({ isActive }) => (isActive ? styles.bnActive : undefined)}>
+          <FiHome aria-hidden="true" />
+          <span>Asosiy</span>
+        </NavLink>
+        <NavLink to="/clothes" className={({ isActive }) => (isActive ? styles.bnActive : undefined)}>
+          <TbHanger aria-hidden="true" />
+          <span>Kiyimlar</span>
+        </NavLink>
+        <NavLink to="/patterns" className={({ isActive }) => (isActive ? styles.bnActive : undefined)}>
+          <TbScissors aria-hidden="true" />
+          <span>Patternlar</span>
+        </NavLink>
+        <NavLink to="/favorites" className={({ isActive }) => (isActive ? styles.bnActive : undefined)}>
+          <span className={styles.bnIcon}>
+            <FiHeart aria-hidden="true" />
+            {favCount > 0 && <span className={styles.count}>{favCount > 99 ? "99+" : favCount}</span>}
+          </span>
+          <span>Sevimlilar</span>
+        </NavLink>
+        <NavLink
+          to={user ? "/profile" : "/login"}
+          className={({ isActive }) => (isActive ? styles.bnActive : undefined)}
+        >
+          {user ? <FiUser aria-hidden="true" /> : <FiGrid aria-hidden="true" />}
+          <span>{user ? "Profil" : "Kirish"}</span>
+        </NavLink>
+      </nav>
+
+      {showTop && (
+        <button
+          type="button"
+          className={styles.toTop}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Tepaga qaytish"
+        >
+          <FiArrowUp aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function UserMenu({ name, login, onLogout }: { name: string; login: string; onLogout: () => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className={styles.userMenu} ref={ref}>
+      <button
+        type="button"
+        className={styles.userBtn}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className={styles.avatar} aria-hidden="true">
+          {name.trim().charAt(0).toUpperCase()}
+        </span>
+        <span className={styles.userName}>{name.split(" ")[0]}</span>
+        <FiChevronDown className={styles.chevron} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className={styles.dropdown} role="menu">
+          <div className={styles.dropdownHead}>
+            <strong>{name}</strong>
+            <span>@{login}</span>
+          </div>
+          <Link to="/profile" role="menuitem">
+            <FiUser aria-hidden="true" /> Profil
+          </Link>
+          <Link to="/favorites" role="menuitem">
+            <FiHeart aria-hidden="true" /> Sevimlilar
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onLogout();
+            }}
+          >
+            <FiLogOut aria-hidden="true" /> Chiqish
+          </button>
+        </div>
+      )}
     </div>
   );
 }

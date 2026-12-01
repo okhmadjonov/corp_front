@@ -1,76 +1,48 @@
 @use "@/styles/variables" as *;
 
 .gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
 
-.main {
-  position: relative;
-}
+  &:has(.main:only-child) {
+    grid-template-columns: 1fr;
+  }
 
-.arrow {
-  position: absolute;
-  top: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0 0 3px;
-  font-size: 24px;
-  line-height: 1;
-  color: $color-text;
-  background: rgba(255, 255, 255, 0.85);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  transform: translateY(-50%);
-
-  &:hover {
-    background: #fff;
+  @include tablet-down {
+    grid-template-columns: 1fr;
   }
 }
 
-.left {
-  left: 10px;
-}
-
-.right {
-  right: 10px;
-}
-
-.counter {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 3px 10px;
-  font-size: 12px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.55);
-  border-radius: 999px;
-}
+/* ---------- kichik rasmlar (chapda vertikal, telefonda yashirin) ---------- */
 
 .thumbs {
   display: flex;
-  gap: 8px;
-  padding-bottom: 4px;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 640px;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  @include tablet-down {
+    display: none;
+  }
 }
 
 .thumb {
-  flex: 0 0 72px;
-  width: 72px;
+  display: block;
+  width: 100%;
   padding: 0;
   overflow: hidden;
   background: none;
-  border: 2px solid transparent;
-  border-radius: $radius;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
   cursor: pointer;
-  opacity: 0.7;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
 
   &:hover {
     opacity: 1;
@@ -78,18 +50,188 @@
 }
 
 .active {
-  border-color: $color-text;
+  border-color: var(--text);
   opacity: 1;
 }
 
-@media (max-width: $bp-mobile) {
-  .thumb {
-    flex-basis: 60px;
-    width: 60px;
+/* ---------- asosiy rasm ---------- */
+
+.main {
+  position: relative;
+  overflow: hidden;
+  background: var(--image-bg);
+  border-radius: var(--radius-sm);
+  touch-action: pan-y;
+
+  &:hover .arrow {
+    opacity: 1;
+  }
+}
+
+.zoomArea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.zoomHint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  padding: 8px;
+  background: rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  pointer-events: none;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: rgb(255 255 255 / 92%);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  svg {
+    width: 22px;
+    height: 22px;
   }
 
-  .arrow {
-    width: 32px;
-    height: 32px;
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    opacity: 1;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+.left {
+  left: 12px;
+}
+
+.right {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+
+  span {
+    width: 7px;
+    height: 7px;
+    background: rgb(17 17 17 / 25%);
+    border-radius: 50%;
+    transition:
+      width 0.2s,
+      background 0.2s;
+  }
+
+  .dotOn {
+    width: 20px;
+    background: #111;
+    border-radius: 4px;
+  }
+}
+
+/* ---------- to'liq ekran ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  animation: fade 0.2s ease-out;
+}
+
+.lbImage {
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.lbClose,
+.lbArrow {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover {
+    background: var(--border);
+  }
+}
+
+.lbClose {
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+.lbArrow {
+  top: 50%;
+  transform: translateY(-50%);
+
+  &.left {
+    left: 16px;
+  }
+
+  &.right {
+    right: 16px;
+  }
+}
+
+.lbCounter {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }

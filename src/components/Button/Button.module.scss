@@ -1,47 +1,93 @@
-@use "@/styles/variables" as *;
-
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
   border: 1px solid transparent;
-  border-radius: $radius;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 14px;
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
 
   &:disabled {
-    opacity: 0.6;
-    cursor: default;
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 
-.md {
-  padding: 9px 16px;
-}
 .sm {
-  padding: 5px 10px;
+  height: 36px;
+  padding: 0 14px;
   font-size: 13px;
 }
 
+.md {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.lg {
+  height: 52px;
+  padding: 0 28px;
+  font-size: 15px;
+}
+
+.block {
+  width: 100%;
+}
+
 .primary {
-  color: #fff;
-  background: $color-primary;
+  color: var(--on-accent);
+  background: var(--accent);
+
   &:hover:not(:disabled) {
-    background: $color-primary-dark;
+    background: var(--accent-hover);
   }
 }
 
 .secondary {
-  color: $color-text;
-  background: $color-surface;
-  border-color: $color-border;
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--text);
+
   &:hover:not(:disabled) {
-    background: $color-bg;
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+}
+
+.ghost {
+  color: var(--text);
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--surface);
   }
 }
 
 .danger {
-  color: #fff;
-  background: $color-danger;
+  color: var(--danger);
+  background: transparent;
+  border-color: currentColor;
+
   &:hover:not(:disabled) {
-    opacity: 0.9;
+    color: #fff;
+    background: var(--danger);
+    border-color: var(--danger);
   }
 }

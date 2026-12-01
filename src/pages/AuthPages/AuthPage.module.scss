@@ -1,96 +1,117 @@
 @use "@/styles/variables" as *;
 
 .page {
-  min-height: calc(100vh - #{$header-height});
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 56px 16px 24px;
+
+  @include mobile-down {
+    padding-top: 28px;
+  }
 }
 
 .card {
-  width: 100%;
-  max-width: 400px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 32px;
-  border: 1px solid $color-border;
-  border-radius: $radius;
+  gap: 18px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  @include mobile-down {
+    padding: 28px 20px;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.head {
+  margin-bottom: 4px;
+  text-align: center;
 }
 
 .title {
-  margin: 0 0 8px;
-  font-size: 24px;
-  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
+  gap: 7px;
 
-  input {
-    padding: 11px 12px;
-    font-size: 15px;
-    border: 1px solid $color-border;
-    border-radius: $radius;
-
-    &:focus {
-      outline: none;
-      border-color: $color-text;
-    }
-  }
-}
-
-.error {
-  padding: 10px 12px;
-  font-size: 14px;
-  color: $color-danger;
-  background: rgba($color-danger, 0.08);
-  border-radius: $radius;
-}
-
-.button {
-  padding: 12px;
-  font-size: 15px;
-  color: #fff;
-  background: $color-accent;
-  border: 0;
-  border-radius: $radius;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background: $color-accent-hover;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-}
-
-.switch {
-  margin: 0;
-  font-size: 14px;
-  text-align: center;
-  color: $color-muted;
-
-  a {
-    color: $color-text;
+  > span:first-child {
+    font-size: 14px;
     font-weight: 600;
   }
 }
 
-@media (max-width: $bp-mobile) {
-  .page {
-    align-items: flex-start;
-    padding-top: 32px;
-  }
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
 
-  .card {
-    padding: 24px 0;
-    border: 0;
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.ok {
+  color: var(--success);
+}
+
+.bad {
+  color: var(--danger);
+}
+
+.info,
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+.info {
+  background: var(--surface);
+}
+
+.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.switch {
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+
+  a {
+    font-weight: 700;
+    color: var(--text);
+    text-underline-offset: 3px;
   }
 }

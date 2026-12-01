@@ -1,0 +1,50 @@
+@use "@/styles/variables" as *;
+
+.page {
+  @include container;
+
+  padding-top: 48px;
+  text-align: center;
+}
+
+.code {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+
+  @include mobile-down {
+    font-size: 72px;
+  }
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.primary {
+  color: #fff;
+  background: #111;
+  border: 0;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.secondary {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text);
+}

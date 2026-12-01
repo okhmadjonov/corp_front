@@ -1,11 +1,46 @@
 @use "@/styles/variables" as *;
 
 .page {
-  padding: 24px 0 72px;
+  @include container;
+
+  padding-top: 24px;
+
+  @include mobile-down {
+    padding-top: 16px;
+  }
 }
 
-@media (max-width: $bp-mobile) {
-  .page {
-    padding: 16px 0 48px;
+.seasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.seasonsLabel {
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.season {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 34px;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition:
+    border-color 0.12s,
+    background 0.12s,
+    color 0.12s;
+
+  &:hover {
+    color: #fff;
+    background: #111;
+    border-color: #111;
   }
 }

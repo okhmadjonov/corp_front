@@ -1,20 +1,38 @@
-$color-text: #111111;
-$color-muted: #6b7280;
-$color-bg: #ffffff;
-$color-surface: #f6f6f4;
-$color-border: #e5e5e0;
-$color-image-bg: #eeeff3; // mahsulot rasmlari ortidagi fon (avif fotolar foni bilan bir xil)
-$color-accent: #111111;
-$color-accent-hover: #333333;
-$color-danger: #d6180a;
-$color-success: #1e8e3e;
+// Ranglar CSS o'zgaruvchilarida (global.scss). SCSS — o'lchamlar va breakpoint'lar.
 
-$radius: 4px;
-$container: 1200px;
-$header-height: 64px;
+$container: 1280px;
+$header-height: 68px;
+$bottom-nav-height: 60px;
 
-$color-primary: $color-accent;
-$color-primary-dark: $color-accent-hover;
-
+$bp-desktop: 1100px;
 $bp-tablet: 800px;
 $bp-mobile: 600px;
+
+@mixin desktop-down {
+  @media (max-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile-down {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @include mobile-down {
+    padding: 0 16px;
+  }
+}

@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
 import MainLayout from "@/layouts/MainLayout/MainLayout";
 import HomePage from "@/pages/HomePage/HomePage";
@@ -10,26 +10,33 @@ import PatternsListPage from "@/pages/PatternsListPage/PatternsListPage";
 import ClothesDetailPage from "@/pages/ClothesDetailPage/ClothesDetailPage";
 import PatternDetailPage from "@/pages/PatternDetailPage/PatternDetailPage";
 import FavoritesPage from "@/pages/FavoritesPage/FavoritesPage";
+import NotFoundPage, { ErrorPage } from "@/pages/NotFoundPage/NotFoundPage";
 
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
-      { path: "/", element: <HomePage /> },
-      { path: "/login", element: <LoginPage /> },
-      { path: "/register", element: <RegisterPage /> },
-      { path: "/clothes", element: <ClothesListPage /> },
-      { path: "/patterns", element: <PatternsListPage /> },
       {
-        element: <ProtectedRoute />,
+        // sahifadagi kutilmagan xato sarlavha va menyuni "yiqitmaydi"
+        errorElement: <ErrorPage />,
         children: [
-          { path: "/profile", element: <ProfilePage /> },
-          { path: "/clothes/:slug", element: <ClothesDetailPage /> },
-          { path: "/patterns/:slug", element: <PatternDetailPage /> },
-          { path: "/favorites", element: <FavoritesPage /> },
+          { path: "/", element: <HomePage /> },
+          { path: "/login", element: <LoginPage /> },
+          { path: "/register", element: <RegisterPage /> },
+          { path: "/clothes", element: <ClothesListPage /> },
+          { path: "/patterns", element: <PatternsListPage /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              { path: "/profile", element: <ProfilePage /> },
+              { path: "/clothes/:slug", element: <ClothesDetailPage /> },
+              { path: "/patterns/:slug", element: <PatternDetailPage /> },
+              { path: "/favorites", element: <FavoritesPage /> },
+            ],
+          },
+          { path: "*", element: <NotFoundPage /> },
         ],
       },
     ],
   },
-  { path: "*", element: <Navigate to="/" replace /> },
 ]);

@@ -31,12 +31,13 @@ function Inner({ src, alt, ratio = '3 / 4', contain, priority }: Props) {
           />
         </>
       ) : (
-        <div className={styles.fallback} aria-label="Rasm yo'q">
-          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <div className={styles.fallback} role="img" aria-label="Rasm yo'q">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <circle cx="9" cy="10" r="1.5" />
             <path d="M3 17l5-5 4 4 3-3 6 6" />
           </svg>
+          <span>Rasm yo'q</span>
         </div>
       )}
     </div>

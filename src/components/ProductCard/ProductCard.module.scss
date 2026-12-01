@@ -8,90 +8,98 @@
 .link {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   color: inherit;
   text-decoration: none;
 
+  &:hover .media img {
+    transform: scale(1.04);
+  }
+
   &:hover .title {
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.brand {
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: $color-muted;
-}
-
-.title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
+.media {
+  position: relative;
   overflow: hidden;
-  min-height: 2.8em;
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
+  background: var(--image-bg);
+  border-radius: var(--radius-sm);
 
-.meta {
-  overflow: hidden;
-  font-size: 13px;
-  color: $color-muted;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.price {
-  font-size: 15px;
-  font-weight: 700;
-  white-space: nowrap;
+  img {
+    transition:
+      opacity 0.25s ease,
+      transform 0.5s ease;
+  }
 }
 
 .badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  z-index: 2;
-  padding: 4px 10px;
+  padding: 4px 9px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
-  background: $color-accent;
-  border-radius: $radius;
-  pointer-events: none;
+  background: #111;
+  border-radius: 2px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 2px 0;
+}
+
+.brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  @include mobile-down {
+    font-size: 14px;
+  }
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.price {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  @include mobile-down {
+    font-size: 14px;
+  }
+}
+
+.muted {
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .action {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-}
-
-@media (max-width: $bp-mobile) {
-  .title,
-  .price {
-    font-size: 14px;
-  }
-
-  .meta {
-    font-size: 12px;
-  }
-
-  .action {
-    top: 6px;
-    right: 6px;
-  }
+  top: 8px;
+  right: 8px;
 }

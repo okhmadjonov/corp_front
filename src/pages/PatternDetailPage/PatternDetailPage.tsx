@@ -1,98 +1,179 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
+import { FiAlertCircle, FiSearch } from "react-icons/fi";
 import { catalogApi } from "@/api/catalog";
+import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
+import { Button } from "@/components/Button/Button";
 import { ImageGallery } from "@/components/ImageGallery/ImageGallery";
-import { getErrorMessage } from "@/utils/errors";
-import { formatPrice } from "@/utils/format";
+import { StateMessage } from "@/components/StateMessage/StateMessage";
+import { Accordion } from "@/features/detail/Accordion";
+import { DetailSkeleton } from "@/features/detail/DetailSkeleton";
+import { ShareButton } from "@/features/detail/ShareButton";
+import { SimilarProducts } from "@/features/detail/SimilarProducts";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
+import { RecentlyViewed } from "@/features/recent/RecentlyViewed";
+import { recentlyViewed } from "@/features/recent/recentStore";
+import type { PatternDetail } from "@/types/catalog";
+import { getErrorMessage } from "@/utils/errors";
+import { formatNumber, formatPatternPrice } from "@/utils/format";
+import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "@/pages/DetailPage.module.scss";
 
 export default function PatternDetailPage() {
   const { slug = "" } = useParams();
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["catalog", "pattern-detail", slug],
     queryFn: () => catalogApi.patternDetail(slug),
     staleTime: 60_000,
   });
 
-  if (isLoading) return <p className={styles.notFound}>Yuklanmoqda...</p>;
+  useDocumentTitle(data?.name ?? "Pattern");
+
+  if (isLoading) return <DetailSkeleton />;
   if (error || !data) {
     const notFound = isAxiosError(error) && error.response?.status === 404;
     return (
-      <p className={styles.notFound}>
-        {notFound ? "Pattern topilmadi" : getErrorMessage(error)}
-      </p>
+      <div className={styles.page}>
+        <StateMessage
+          icon={notFound ? FiSearch : FiAlertCircle}
+          title={notFound ? "Pattern topilmadi" : "Yuklab bo'lmadi"}
+          text={notFound ? "U o'chirilgan yoki havola noto'g'ri bo'lishi mumkin." : getErrorMessage(error)}
+          action={
+            notFound ? (
+              <Link to="/patterns" className={styles.textLink}>
+                Barcha patternlarga o'tish
+              </Link>
+            ) : (
+              <Button variant="secondary" onClick={() => refetch()}>
+                Qayta urinish
+              </Button>
+            )
+          }
+        />
+      </div>
     );
   }
 
+  return <PatternView key={data.id} data={data} />;
+}
+
+function PatternView({ data }: { data: PatternDetail }) {
   const images = data.files.filter((f) => f.file_type === "image");
+  const main = [...images].sort((a, b) => Number(b.is_main) - Number(a.is_main))[0];
+  const price = formatPatternPrice(data.price);
+
+  useEffect(() => {
+    recentlyViewed.add({
+      kind: "patterns",
+      id: data.id,
+      slug: data.slug,
+      name: data.name,
+      image: main ? (main.thumb_url ?? main.url) : null,
+      price,
+      meta: `${data.gender.name} · ${data.season.name}`,
+    });
+  }, [data, main, price]);
 
   return (
     <div className={styles.page}>
-      <Link to="/patterns" className={styles.back}>
-        ← Patternlarga qaytish
-      </Link>
+      <Breadcrumbs
+        items={[
+          { label: "Bosh sahifa", to: "/" },
+          { label: "Patternlar", to: "/patterns" },
+          { label: data.gender.name, to: `/patterns?gender=${data.gender.id}` },
+          { label: data.name },
+        ]}
+      />
 
       <div className={styles.layout}>
-        <ImageGallery images={images} alt={data.name} />
+        <div className={styles.gallery}>
+          <ImageGallery images={images} alt={data.name} />
+        </div>
 
         <div className={styles.info}>
-          {data.brand && <div className={styles.brand}>{data.brand}</div>}
-          <div className={styles.titleRow}>
-            <h1 className={styles.title}>{data.name}</h1>
-            <FavoriteButton kind="patterns" id={data.id} />
-          </div>{" "}
-          <div className={styles.meta}>
-            {data.gender.name} · {data.season.name}
+          <div className={styles.brand}>{data.brand ? `${data.brand} · Pattern` : "Pattern (andoza)"}</div>
+          <h1 className={styles.title}>{data.name}</h1>
+
+          <div className={styles.metaLinks}>
+            <Link to={`/patterns?gender=${data.gender.id}`}>{data.gender.name}</Link>
+            <Link to={`/patterns?season=${data.season.id}`}>{data.season.name}</Link>
           </div>
-          <div className={styles.price}>{formatPrice(data.price)}</div>
-          {data.description && (
-            <p className={styles.description}>{data.description}</p>
-          )}
-          <dl className={styles.specs}>
-            {data.material && (
-              <>
-                <dt>Material</dt>
-                <dd>{data.material}</dd>
-              </>
+
+          <div className={styles.priceRow}>
+            <span className={styles.price}>{price}</span>
+          </div>
+
+          <div className={styles.actions}>
+            <FavoriteButton kind="patterns" id={data.id} variant="full" />
+            <ShareButton title={data.name} />
+          </div>
+
+          <div className={styles.accordions}>
+            {data.description && (
+              <Accordion title="Tavsif" defaultOpen>
+                <p className={styles.description}>{data.description}</p>
+              </Accordion>
             )}
-            <dt>Ko'rishlar</dt>
-            <dd>{data.views_count}</dd>
-          </dl>
+            <Accordion title="Tafsilotlar" defaultOpen={!data.description}>
+              <dl className={styles.specs}>
+                {data.brand && (
+                  <>
+                    <dt>Brend</dt>
+                    <dd>{data.brand}</dd>
+                  </>
+                )}
+                {data.material && (
+                  <>
+                    <dt>Material</dt>
+                    <dd>{data.material}</dd>
+                  </>
+                )}
+                <dt>Kim uchun</dt>
+                <dd>{data.gender.name}</dd>
+                <dt>Fasl</dt>
+                <dd>{data.season.name}</dd>
+                <dt>Ko'rishlar</dt>
+                <dd className="num">{formatNumber(data.views_count)}</dd>
+              </dl>
+            </Accordion>
+            {data.clothes.length > 0 && (
+              <Accordion title={`Mos kiyimlar (${data.clothes.length})`} defaultOpen>
+                <p className={styles.relatedNote}>Shu andoza bilan tikiladigan tayyor kiyimlar:</p>
+                <ul className={styles.relatedList}>
+                  {data.clothes.map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/clothes/${c.slug}`}>{c.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </Accordion>
+            )}
+          </div>
+
           {data.tags.length > 0 && (
             <div className={styles.tags}>
               {data.tags.map((t) => (
-                <Link
-                  key={t.id}
-                  to={`/patterns?tag=${t.slug}`}
-                  className={styles.tag}
-                >
+                <Link key={t.id} to={`/patterns?tag=${t.slug}`} className={styles.tag}>
                   #{t.name}
                 </Link>
               ))}
             </div>
           )}
-          {data.clothes.length > 0 && (
-            <div className={styles.related}>
-              <h2 className={styles.relatedTitle}>
-                Shu pattern bilan tikiladigan kiyimlar
-              </h2>
-              <div className={styles.relatedList}>
-                {data.clothes.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={`/clothes/${c.slug}`}
-                    className={styles.relatedLink}
-                  >
-                    {c.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
+      </div>
+
+      <SimilarProducts kind="patterns" excludeId={data.id} genderId={data.gender.id} seasonId={data.season.id} />
+      <RecentlyViewed exclude={{ kind: "patterns", id: data.id }} />
+
+      <div className={styles.stickyBar}>
+        <div className={styles.stickyInfo}>
+          <span className={styles.stickyName}>{data.name}</span>
+          <span className={styles.stickyPrice}>{price}</span>
+        </div>
+        <FavoriteButton kind="patterns" id={data.id} />
       </div>
     </div>
   );

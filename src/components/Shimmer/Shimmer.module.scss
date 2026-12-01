@@ -1,16 +1,9 @@
-@use "@/styles/variables" as *;
-
 .shimmer {
   display: block;
-  background: linear-gradient(
-    90deg,
-    $color-image-bg 0%,
-    #fff 50%,
-    $color-image-bg 100%
-  );
+  background: linear-gradient(90deg, var(--image-bg) 0%, #fff 50%, var(--image-bg) 100%);
   background-size: 200% 100%;
+  border-radius: var(--radius-sm);
   animation: shimmer 1.4s linear infinite;
-  border-radius: $radius;
 }
 
 @keyframes shimmer {
