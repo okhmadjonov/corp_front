@@ -66,6 +66,18 @@ export interface LinkItem {
   slug: string
 }
 
+/** Kiyim sahifasida yonida chiqadigan pattern */
+export interface ClothesPatternItem {
+  id: number
+  name: string
+  slug: string
+  price: string
+  preview_image: string | null
+  preview_thumb: string | null
+  /** yuklab olinadigan fayli bormi (fayl o'zi faqat admin ruxsatidan keyin) */
+  has_download: boolean
+}
+
 export interface ClothesDetail {
   id: number
   name: string
@@ -79,7 +91,7 @@ export interface ClothesDetail {
   tags: Tag[]
   variants: VariantItem[]
   images: GalleryImage[]
-  patterns: LinkItem[]
+  patterns: ClothesPatternItem[]
 }
 
 export interface PatternFileItem {
@@ -106,4 +118,5 @@ export interface PatternDetail {
   tags: Tag[]
   files: PatternFileItem[]
   clothes: LinkItem[]
+  has_download: boolean
 }

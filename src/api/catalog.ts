@@ -8,6 +8,8 @@ export interface CatalogParams {
   tag?: string
   q?: string
   sort: Sort
+  /** faqat rasmi bor mahsulotlar (bosh sahifa lentasi) */
+  with_image?: boolean
   limit: number
   offset: number
 }
@@ -16,7 +18,7 @@ export const catalogApi = {
   genders: () => api.get<NamedItem[]>('/genders').then((r) => r.data),
   seasons: () => api.get<NamedItem[]>('/seasons').then((r) => r.data),
   tags: () => api.get<Tag[]>('/tags').then((r) => r.data),
-    clothesDetail: (slug: string) =>
+  clothesDetail: (slug: string) =>
     api.get<ClothesDetail>(`/clothes/${encodeURIComponent(slug)}`).then((r) => r.data),
   patternDetail: (slug: string) =>
     api.get<PatternDetail>(`/patterns/${encodeURIComponent(slug)}`).then((r) => r.data),

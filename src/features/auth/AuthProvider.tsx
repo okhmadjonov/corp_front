@@ -21,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const endSession = useCallback(() => {
     session.set(null);
     qc.removeQueries({ queryKey: ["favorites"] }); // katalog keshi umumiy, qoladi
+    qc.removeQueries({ queryKey: ["downloads"] });
     setUser(null);
   }, [qc]);
 
@@ -53,6 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (tokens: Tokens) => {
       session.set(tokens.access_token);
       qc.removeQueries({ queryKey: ["favorites"] }); // boshqa akkauntning sevimlilari qolmasin
+      qc.removeQueries({ queryKey: ["downloads"] });
       setUser(await authApi.me());
     },
     [qc],

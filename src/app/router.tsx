@@ -25,12 +25,13 @@ export const router = createBrowserRouter([
           { path: "/register", element: <RegisterPage /> },
           { path: "/clothes", element: <ClothesListPage /> },
           { path: "/patterns", element: <PatternsListPage /> },
+          // batafsil sahifalar hammaga ochiq; login faqat yuklab olish so'rovida so'raladi
+          { path: "/clothes/:slug", element: <ClothesDetailPage /> },
+          { path: "/patterns/:slug", element: <PatternDetailPage /> },
           {
             element: <ProtectedRoute />,
             children: [
               { path: "/profile", element: <ProfilePage /> },
-              { path: "/clothes/:slug", element: <ClothesDetailPage /> },
-              { path: "/patterns/:slug", element: <PatternDetailPage /> },
               { path: "/favorites", element: <FavoritesPage /> },
             ],
           },

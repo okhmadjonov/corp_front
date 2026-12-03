@@ -12,6 +12,7 @@ import { Accordion } from "@/features/detail/Accordion";
 import { DetailSkeleton } from "@/features/detail/DetailSkeleton";
 import { ShareButton } from "@/features/detail/ShareButton";
 import { SimilarProducts } from "@/features/detail/SimilarProducts";
+import { DownloadButton } from "@/features/downloads/DownloadButton";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
 import { RecentlyViewed } from "@/features/recent/RecentlyViewed";
 import { recentlyViewed } from "@/features/recent/recentStore";
@@ -110,6 +111,12 @@ function PatternView({ data }: { data: PatternDetail }) {
             <FavoriteButton kind="patterns" id={data.id} variant="full" />
             <ShareButton title={data.name} />
           </div>
+
+          {data.has_download && (
+            <div className={styles.download}>
+              <DownloadButton patternId={data.id} slug={data.slug} />
+            </div>
+          )}
 
           <div className={styles.accordions}>
             {data.description && (

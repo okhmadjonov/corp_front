@@ -1,0 +1,53 @@
+@use "@/styles/variables" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include desktop-down {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include tablet-down {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.item {
+  display: block;
+  overflow: hidden;
+  background: var(--image-bg);
+  border-radius: var(--radius-sm);
+
+  &:hover .photo {
+    transform: scale(1.04);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+}
+
+// har bir rasm 3:4 (thumbnail'lar shu nisbatda)
+.cell {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+}
+
+.photo {
+  padding: 12px;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  min-height: 80px;
+  padding: 24px 0;
+}

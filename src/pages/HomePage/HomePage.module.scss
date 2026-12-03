@@ -44,3 +44,43 @@
     border-color: #111;
   }
 }
+
+.seasonOn {
+  color: #fff;
+  background: #111;
+  border-color: #111;
+}
+
+.feed {
+  margin-top: 28px;
+  padding-bottom: 24px;
+
+  @include mobile-down {
+    margin-top: 20px;
+  }
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--text);
+  }
+}

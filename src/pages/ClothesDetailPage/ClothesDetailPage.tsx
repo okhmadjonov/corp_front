@@ -10,6 +10,7 @@ import { ImageGallery } from "@/components/ImageGallery/ImageGallery";
 import { StateMessage } from "@/components/StateMessage/StateMessage";
 import { Accordion } from "@/features/detail/Accordion";
 import { DetailSkeleton } from "@/features/detail/DetailSkeleton";
+import { PatternPanel } from "@/features/detail/PatternPanel";
 import { ShareButton } from "@/features/detail/ShareButton";
 import { SimilarProducts } from "@/features/detail/SimilarProducts";
 import { FavoriteButton } from "@/features/favorites/FavoriteButton";
@@ -209,6 +210,9 @@ function ClothesView({ data }: { data: ClothesDetail }) {
             <ShareButton title={data.name} />
           </div>
 
+          {/* rasm yonida: shu kiyimning patterni va yuklab olish (admin ruxsati bilan) */}
+          <PatternPanel patterns={data.patterns} />
+
           <div className={styles.accordions}>
             {data.description && (
               <Accordion title="Tavsif" defaultOpen>
@@ -243,18 +247,6 @@ function ClothesView({ data }: { data: ClothesDetail }) {
                 <dd className="num">{formatNumber(data.views_count)}</dd>
               </dl>
             </Accordion>
-            {data.patterns.length > 0 && (
-              <Accordion title={`Patternlar (${data.patterns.length})`} defaultOpen>
-                <p className={styles.relatedNote}>Bu kiyimni o'zingiz tikishingiz uchun andozalar:</p>
-                <ul className={styles.relatedList}>
-                  {data.patterns.map((p) => (
-                    <li key={p.id}>
-                      <Link to={`/patterns/${p.slug}`}>{p.name}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </Accordion>
-            )}
           </div>
 
           {data.tags.length > 0 && (
