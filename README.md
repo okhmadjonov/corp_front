@@ -3,7 +3,7 @@
 Corp katalogining sayti: tayyor kiyimlar va patternlar ro'yxati, filtr/qidiruv,
 batafsil sahifa (login kerak), sevimlilar, ro'yxatdan o'tish.
 
-API: [corp_backend](https://github.com/okhmadjonov/corp_backend) — avval u ishlab turishi kerak.
+API: [corp_drf_backend](https://github.com/okhmadjonov/corp_drf_backend) (port 8001) — avval u ishlab turishi kerak.
 
 ## Ishga tushirish
 
