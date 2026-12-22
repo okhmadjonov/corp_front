@@ -81,8 +81,9 @@ export default function HomePage() {
   const newest = sortProducts(PRODUCTS, "new").slice(0, 10);
   const popular = sortProducts(PRODUCTS, "popular").slice(0, 10);
   const free = filterProducts({ price: "free" });
-  const poncho = findProduct("ayollar-trikotaj-poncho")!;
-  const coat = findProduct("ayollar-belbogli-palto")!;
+  // demo'da tanlangan rasmlar; live'da birinchi tekin va eng yangi lekalo
+  const poncho = findProduct("ayollar-trikotaj-poncho") ?? free[0];
+  const coat = findProduct("ayollar-belbogli-palto") ?? newest[0];
 
   const steps = [
     { icon: FiSearch, n: 1 },
@@ -100,14 +101,14 @@ export default function HomePage() {
               <b>{t("home.free")}</b>
               {t("home.genderCount", { n: free.length })}
             </span>
-            <img src={poncho.images[0].replace("w=800", "w=400")} alt="" />
+            {poncho?.images[0] && <img src={poncho.images[0].replace("w=800", "w=400")} alt="" />}
           </Link>
           <Link to={catalogUrl()} className={styles.promo}>
             <span className={styles.promoText}>
               <b>{t("home.new")}</b>
-              {pick(coat.name)}
+              {coat && pick(coat.name)}
             </span>
-            <img src={coat.images[0].replace("w=800", "w=400")} alt="" />
+            {coat?.images[0] && <img src={coat.images[0].replace("w=800", "w=400")} alt="" />}
           </Link>
         </div>
       </section>

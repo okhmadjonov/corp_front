@@ -14,3 +14,28 @@
     padding-bottom: calc(#{$bottom-nav-height} + 32px);
   }
 }
+
+/* backend topilmaganda (api/mode.ts) */
+.demoBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: var(--warning);
+  text-align: center;
+  background: var(--warning-soft);
+
+  button {
+    padding: 2px 10px;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid currentcolor;
+    border-radius: 999px;
+  }
+}

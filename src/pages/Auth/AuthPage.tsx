@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { FiInfo } from "react-icons/fi";
+import { ApiError } from "@/api/errors";
+import { isDemo } from "@/api/mode";
 import { Button } from "@/components/Button/Button";
 import { LogoMark } from "@/components/Logo/Logo";
 import { PasswordInput } from "@/components/PasswordInput/PasswordInput";
@@ -29,6 +31,7 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   const [fullName, setFullName] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
 
   if (shop.user) return <Navigate to={next} replace />;
 
@@ -39,18 +42,21 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
   };
   const show = (k: keyof typeof errors) => (submitted ? errors[k] : null);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    setServerError(null);
     if (Object.values(errors).some(Boolean)) return;
     setLoading(true);
-    // demo: backend o'rniga qisqa kutish
-    window.setTimeout(() => {
-      const name = isRegister ? fullName.trim() : "D&S Mijoz";
-      shop.login({ phone: `998${phone}`, fullName: name });
-      toast.success(t("auth.welcome", { name: name.split(" ")[0] }));
+    try {
+      // demo'da istalgan raqam/parol o'tadi, live'da backend tekshiradi
+      const user = isRegister ? await shop.signUp(phone, password, fullName.trim()) : await shop.signIn(phone, password);
+      toast.success(t("auth.welcome", { name: user.fullName.split(" ")[0] }));
       navigate(next, { replace: true });
-    }, 500);
+    } catch (err) {
+      setServerError(err instanceof ApiError && err.status !== 0 ? err.message : t("common.networkError"));
+      setLoading(false);
+    }
   };
 
   const q = params.toString() ? `?${params}` : "";
@@ -98,6 +104,11 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
               )}
             </div>
 
+            {serverError && (
+              <p className={styles.error} role="alert">
+                {serverError}
+              </p>
+            )}
             <Button type="submit" size="lg" block loading={loading}>
               {t(isRegister ? "auth.submitRegister" : "auth.submitLogin")}
             </Button>
@@ -110,9 +121,11 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             </Link>
           </p>
 
-          <p className={styles.demo}>
-            <FiInfo aria-hidden="true" /> {t("auth.demoNote")}
-          </p>
+          {isDemo() && (
+            <p className={styles.demo}>
+              <FiInfo aria-hidden="true" /> {t("auth.demoNote")}
+            </p>
+          )}
         </div>
         <div className={styles.imageSide}>
           <img src={HERO_IMAGES.flatlay} alt="" />

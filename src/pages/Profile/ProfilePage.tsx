@@ -9,6 +9,7 @@ import { useI18n } from "@/i18n/i18n";
 import { LANG_LABELS, LANGS } from "@/i18n/types";
 import { ageOf, findProduct, typeOf } from "@/mock/data";
 import { useShop, type OrderStatus } from "@/store/shop";
+import { useProductActions } from "@/store/useProductActions";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import { formatPhone } from "@/utils/format";
 import styles from "./ProfilePage.module.scss";
@@ -20,12 +21,15 @@ const STATUS_CLASS: Record<OrderStatus, string> = {
   Pending: styles.pending,
   Paid: styles.paid,
   Cancelled: styles.cancelled,
+  Failed: styles.cancelled,
 };
 
 export default function ProfilePage() {
   const { t, pick, price, lang, setLang } = useI18n();
   const shop = useShop();
   const toast = useToast();
+  const actions = useProductActions();
+  const [saving, setSaving] = useState(false);
   const [params, setParams] = useSearchParams();
   const tab: Tab = TABS.includes(params.get("tab") as Tab) ? (params.get("tab") as Tab) : "purchases";
   const [name, setName] = useState(shop.user?.fullName ?? "");
@@ -68,7 +72,7 @@ export default function ProfilePage() {
                 </button>
               );
             })}
-            <button type="button" className={styles.logout} onClick={shop.logout}>
+            <button type="button" className={styles.logout} onClick={() => shop.logout()}>
               <FiLogOut aria-hidden="true" /> {t("auth.logout")}
             </button>
           </nav>
@@ -87,18 +91,30 @@ export default function ProfilePage() {
             ) : (
               <ul className={styles.purchases}>
                 {shop.purchases.map((pu) => {
+                  // lekalo saytdan olib tashlangan bo'lsa ham xarid ko'rinadi (live: nomi va rasmi xariddan)
                   const p = findProduct(pu.productId);
-                  if (!p) return null;
+                  const name = p ? pick(p.name) : (pu.name ?? "");
+                  const slug = p?.slug ?? pu.slug;
+                  const image = (p?.images[0] ?? pu.image)?.replace("w=800", "w=200");
+                  if (!p && !pu.name) return null;
                   return (
                     <li key={pu.productId}>
-                      <Link to={`/p/${p.slug}`} className={styles.thumb}>
-                        <SmartImage src={p.images[0].replace("w=800", "w=200")} alt="" ratio="3 / 4" />
-                      </Link>
-                      <div className={styles.pInfo}>
-                        <Link to={`/p/${p.slug}`}>{pick(p.name)}</Link>
-                        <span>
-                          {pick(ageOf(p.age).name)} · {pick(typeOf(p.type).name)}
+                      {slug ? (
+                        <Link to={`/p/${slug}`} className={styles.thumb}>
+                          <SmartImage src={image} alt="" ratio="3 / 4" />
+                        </Link>
+                      ) : (
+                        <span className={styles.thumb}>
+                          <SmartImage src={image} alt="" ratio="3 / 4" />
                         </span>
+                      )}
+                      <div className={styles.pInfo}>
+                        {slug ? <Link to={`/p/${slug}`}>{name}</Link> : <b>{name}</b>}
+                        {p && (
+                          <span>
+                            {pick(ageOf(p.age).name)} · {pick(typeOf(p.type).name)}
+                          </span>
+                        )}
                         <span className={pu.source === "Free" ? styles.srcFree : styles.srcOrder}>
                           {pu.source === "Free" ? t("common.free") : new Date(pu.createdAt).toLocaleDateString("ru-RU")}
                         </span>
@@ -107,7 +123,7 @@ export default function ProfilePage() {
                         variant="secondary"
                         size="sm"
                         icon={<FiDownload />}
-                        onClick={() => toast.info(t("profile.downloadStarted"))}
+                        onClick={() => actions.download({ id: pu.productId })}
                       >
                         {t("product.download")}
                       </Button>
@@ -140,23 +156,32 @@ export default function ProfilePage() {
                     <div className={styles.orderItems}>
                       {o.items.map((i) => {
                         const p = findProduct(i.productId);
-                        return p ? (
-                          <Link key={i.productId} to={`/p/${p.slug}`} title={pick(p.name)}>
-                            <SmartImage src={p.images[0].replace("w=800", "w=160")} alt={pick(p.name)} ratio="3 / 4" />
+                        const name = p ? pick(p.name) : (i.name ?? "");
+                        const slug = p?.slug ?? i.slug;
+                        const image = (p?.images[0] ?? i.image)?.replace("w=800", "w=160");
+                        if (!p && !i.name) return null;
+                        const thumb = <SmartImage src={image} alt={name} ratio="3 / 4" />;
+                        return slug ? (
+                          <Link key={i.productId} to={`/p/${slug}`} title={name}>
+                            {thumb}
                           </Link>
-                        ) : null;
+                        ) : (
+                          <span key={i.productId} title={name}>
+                            {thumb}
+                          </span>
+                        );
                       })}
                     </div>
                     <footer>
                       <span>
                         {t("cart.total")}: <b>{price(o.total)}</b>
                       </span>
-                      {o.status === "Pending" && (
+                      {o.status === "Pending" && shop.markPaid && (
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => {
-                            shop.markPaid(o.number);
+                            shop.markPaid?.(o.number);
                             toast.success(t("profile.paidNow"), {
                               label: t("profile.purchases"),
                               to: "/profile",
@@ -175,9 +200,18 @@ export default function ProfilePage() {
           {tab === "settings" && (
             <form
               className={styles.settings}
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                if (name.trim().length >= 2) shop.updateName(name.trim());
+                if (name.trim().length < 2) return;
+                setSaving(true);
+                try {
+                  await shop.updateName(name.trim());
+                  toast.success(t("profile.saved"));
+                } catch (err) {
+                  actions.fail(err);
+                } finally {
+                  setSaving(false);
+                }
               }}
             >
               <label>
@@ -203,7 +237,9 @@ export default function ProfilePage() {
                   ))}
                 </div>
               </fieldset>
-              <Button type="submit">OK</Button>
+              <Button type="submit" loading={saving}>
+                OK
+              </Button>
             </form>
           )}
         </section>

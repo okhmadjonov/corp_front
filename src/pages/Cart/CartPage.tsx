@@ -8,6 +8,7 @@ import { SmartImage } from "@/components/SmartImage/SmartImage";
 import { useI18n } from "@/i18n/i18n";
 import { ageOf, findProduct, typeOf, type Product } from "@/mock/data";
 import { useShop } from "@/store/shop";
+import { useProductActions } from "@/store/useProductActions";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "./CartPage.module.scss";
 
@@ -15,18 +16,27 @@ export default function CartPage() {
   const { t, pick, price } = useI18n();
   const shop = useShop();
   const navigate = useNavigate();
+  const actions = useProductActions();
   const [created, setCreated] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
   useDocumentTitle(t("cart.title"));
 
   const items = shop.cart.map((id) => findProduct(id)).filter((p): p is Product => p !== undefined);
   const total = items.reduce((sum, p) => sum + p.price, 0);
 
-  const checkout = () => {
+  const checkout = async () => {
     if (!shop.user) {
       navigate("/login?next=/cart");
       return;
     }
-    setCreated(shop.checkout());
+    setBusy(true);
+    try {
+      setCreated(await shop.checkout());
+    } catch (e) {
+      actions.fail(e);
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (created) {
@@ -62,7 +72,7 @@ export default function CartPage() {
             {items.map((p) => (
               <li key={p.id} className={styles.item}>
                 <Link to={`/p/${p.slug}`} className={styles.thumb}>
-                  <SmartImage src={p.images[0].replace("w=800", "w=240")} alt="" ratio="3 / 4" />
+                  <SmartImage src={p.images[0]?.replace("w=800", "w=240")} alt="" ratio="3 / 4" />
                 </Link>
                 <div className={styles.itemInfo}>
                   <Link to={`/p/${p.slug}`} className={styles.itemName}>
@@ -75,7 +85,7 @@ export default function CartPage() {
                 </div>
                 <div className={styles.itemSide}>
                   <b>{price(p.price)}</b>
-                  <button type="button" className={styles.remove} onClick={() => shop.removeFromCart(p.id)}>
+                  <button type="button" className={styles.remove} onClick={() => shop.removeFromCart(p.id).catch(actions.fail)}>
                     <FiTrash2 aria-hidden="true" /> {t("cart.remove")}
                   </button>
                 </div>
@@ -93,7 +103,7 @@ export default function CartPage() {
               <span>{t("cart.total")}</span>
               <span>{price(total)}</span>
             </div>
-            <Button size="lg" block onClick={checkout}>
+            <Button size="lg" block onClick={checkout} loading={busy}>
               {t("cart.checkout")}
             </Button>
             {!shop.user && <p className={styles.note}>{t("cart.loginToCheckout")}</p>}

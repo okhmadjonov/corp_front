@@ -1,5 +1,5 @@
 /**
- * Soxta ma'lumotlar (backend ulanguncha). Tuzilishi backend jadvallariga mos:
+ * Soxta ma'lumotlar (demo rejim). Live rejimda api/catalog.ts shu massivlarni backend ma'lumoti bilan almashtiradi. Tuzilishi backend jadvallariga mos:
  * Gender -> AgeCategory, Season (ko'pga-ko'p), ClothingType, Product (+ rasmlar, yopiq fayllar).
  */
 import { toCyrillic } from "@/i18n/translit";
@@ -42,8 +42,11 @@ export interface ClothingType {
 }
 
 export interface ProductFile {
+  /** live: backend fayl id'si (yuklab olish uchun) */
+  id?: string;
   name: string;
   type: "Pdf" | "Image";
+  /** 0 — noma'lum (backend sahifa sonini bermaydi) */
   pages: number;
   sizeKb: number;
 }
@@ -413,10 +416,13 @@ export const PRODUCTS: Product[] = SEEDS.map(({ pages, images, ...rest }, i) => 
   files: files(rest.slug, pages),
 }));
 
-/** Eng yangi 6 tasi "Yangi" belgisini oladi */
-const NEW_IDS = new Set(
+/** "Yangi" belgisi: demo'da eng yangi 6 tasi, live'da backend aytgani (setNewIds) */
+let NEW_IDS = new Set(
   [...PRODUCTS].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6).map((p) => p.id),
 );
+export const setNewIds = (ids: string[]) => {
+  NEW_IDS = new Set(ids);
+};
 
 export const HERO_IMAGES = {
   rack: img("1490481651871-ab68de25d43d", 1200),

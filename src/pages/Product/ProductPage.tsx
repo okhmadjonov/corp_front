@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { FiCheck, FiDownload, FiEye, FiFileText, FiHeart, FiImage, FiLock, FiShare2, FiShoppingBag } from "react-icons/fi";
 import { PiPrinter, PiRuler, PiShieldCheck } from "react-icons/pi";
@@ -8,6 +9,8 @@ import { ImageGallery } from "@/components/ImageGallery/ImageGallery";
 import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { SeasonIcon } from "@/components/SeasonIcon/SeasonIcon";
 import { useToast } from "@/components/Toast/toast";
+import { fetchProductDetail } from "@/api/catalog";
+import { isDemo } from "@/api/mode";
 import { useI18n } from "@/i18n/i18n";
 import { ageOf, findProduct, genderOf, GENDERS, isNew, PRODUCTS, SEASONS, typeOf } from "@/mock/data";
 import { useShop } from "@/store/shop";
@@ -18,11 +21,19 @@ import styles from "./ProductPage.module.scss";
 
 export default function ProductPage() {
   const { slug = "" } = useParams();
-  const { t, pick, price } = useI18n();
+  const { t, pick, price, lang } = useI18n();
   const shop = useShop();
   const actions = useProductActions();
   const toast = useToast();
-  const p = findProduct(slug);
+  const base = findProduct(slug);
+  // live: tavsif, barcha rasmlar va fayllar faqat mahsulot sahifasida so'raladi (katalogda yo'q)
+  const detail = useQuery({
+    queryKey: ["product", slug, lang],
+    queryFn: () => fetchProductDetail(slug, lang),
+    enabled: !isDemo() && base !== undefined,
+    staleTime: 60_000,
+  });
+  const p = base && detail.data ? { ...base, ...detail.data } : base;
   useDocumentTitle(p ? pick(p.name) : t("product.notFound"));
 
   if (!p) {
@@ -94,7 +105,7 @@ export default function ProductPage() {
 
             <div className={styles.buttons}>
               {owned ? (
-                <Button size="lg" block icon={<FiDownload />} onClick={actions.download} className={styles.ownedBtn}>
+                <Button size="lg" block icon={<FiDownload />} onClick={() => actions.download(p)} className={styles.ownedBtn}>
                   {t("product.download")}
                 </Button>
               ) : free ? (
@@ -166,7 +177,10 @@ export default function ProductPage() {
             </div>
             <div>
               <dt>{t("product.format")}</dt>
-              <dd>PDF (A4) · {t("product.pages", { n: totalPages })}</dd>
+              <dd>
+                PDF (A4) ·{" "}
+                {totalPages > 0 ? t("product.pages", { n: totalPages }) : t("product.filesCount", { n: p.files.length })}
+              </dd>
             </div>
           </dl>
         </div>
@@ -182,16 +196,17 @@ export default function ProductPage() {
           <h2 className={styles.h2}>{t("product.files")}</h2>
           <ul className={styles.files}>
             {p.files.map((f) => (
-              <li key={f.name} className={owned ? styles.fileOpen : undefined}>
+              <li key={f.id ?? f.name} className={owned ? styles.fileOpen : undefined}>
                 <span className={styles.fileIcon}>{f.type === "Pdf" ? <FiFileText /> : <FiImage />}</span>
                 <span className={styles.fileName}>
                   {f.name}
                   <small>
-                    {f.type === "Pdf" ? t("product.pages", { n: f.pages }) : "JPG"} · {(f.sizeKb / 1024).toFixed(1)} MB
+                    {f.type === "Pdf" ? (f.pages > 0 ? t("product.pages", { n: f.pages }) : "PDF") : "JPG"} ·{" "}
+                    {f.sizeKb < 1024 ? `${f.sizeKb} KB` : `${(f.sizeKb / 1024).toFixed(1)} MB`}
                   </small>
                 </span>
                 {owned ? (
-                  <button type="button" className={styles.fileBtn} onClick={actions.download} aria-label={t("product.download")}>
+                  <button type="button" className={styles.fileBtn} onClick={() => actions.download(p, f.id)} aria-label={t("product.download")}>
                     <FiDownload aria-hidden="true" />
                   </button>
                 ) : (

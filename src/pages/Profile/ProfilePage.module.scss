@@ -153,7 +153,8 @@
   gap: 2px;
   min-width: 0;
 
-  a {
+  a,
+  b {
     font-weight: 600;
     color: var(--text);
     text-decoration: none;
@@ -219,7 +220,8 @@
   gap: 8px;
   margin: 14px 0;
 
-  a {
+  a,
+  span {
     width: 56px;
     overflow: hidden;
     border-radius: var(--radius-sm);

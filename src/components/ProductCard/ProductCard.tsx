@@ -49,7 +49,7 @@ export function ProductCard({ product: p, priority }: { product: Product; priori
 
         <div className={styles.actions}>
           {owned ? (
-            <button type="button" className={`${styles.cta} ${styles.ctaOwned}`} onClick={actions.download}>
+            <button type="button" className={`${styles.cta} ${styles.ctaOwned}`} onClick={() => actions.download(p)}>
               <FiDownload aria-hidden="true" /> {t("product.download")}
             </button>
           ) : free ? (
