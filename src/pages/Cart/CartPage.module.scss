@@ -1,0 +1,165 @@
+@use "@/styles/variables" as *;
+
+.page {
+  @include container;
+
+  padding-top: 16px;
+}
+
+.title {
+  margin: 8px 0 24px;
+  font-size: 32px;
+
+  span {
+    font-family: var(--font);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+
+  @include desktop-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.thumb {
+  width: 96px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.itemMeta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.itemSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+
+  b {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--danger);
+  }
+}
+
+.summary {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  h2 {
+    font-size: 22px;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.total {
+  padding-top: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pay {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  span {
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.payme {
+  color: #00a9a5;
+  background: #e5f7f6;
+}
+
+.click {
+  color: #0067ff;
+  background: #e6f0ff;
+}

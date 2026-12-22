@@ -1,4 +1,5 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { useI18n } from "@/i18n/i18n";
 import styles from "./Pagination.module.scss";
 
 interface Props {
@@ -23,6 +24,7 @@ function pageList(current: number, count: number): (number | "…")[] {
 }
 
 export function Pagination({ page, total, pageSize, onChange }: Props) {
+  const { t } = useI18n();
   const count = Math.ceil(total / pageSize);
   if (count <= 1) return null;
 
@@ -32,7 +34,7 @@ export function Pagination({ page, total, pageSize, onChange }: Props) {
   return (
     <nav className={styles.wrap} aria-label="Sahifalar">
       <p className={styles.info}>
-        {total} tadan <b className="num">{from}–{to}</b> ko'rsatilmoqda
+        {t("catalog.shown", { total, range: `${from}–${to}` })}
       </p>
       <div className={styles.pages}>
         <button

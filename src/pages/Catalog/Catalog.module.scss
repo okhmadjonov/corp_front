@@ -1,0 +1,304 @@
+@use "@/styles/variables" as *;
+
+.page {
+  @include container;
+
+  padding-top: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 24px;
+
+  @include tablet-down {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.title {
+  font-size: 32px;
+
+  @include mobile-down {
+    font-size: 24px;
+  }
+}
+
+.count {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.headTools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filterBtn {
+  display: none !important;
+
+  @include desktop-down {
+    display: inline-flex !important;
+  }
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+
+  select {
+    height: 44px;
+    min-width: 200px;
+  }
+
+  @include tablet-down {
+    flex: 1;
+
+    span {
+      display: none;
+    }
+
+    select {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+
+  @include desktop-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aside {
+  position: sticky;
+  top: 140px;
+  max-height: calc(100vh - 160px);
+  padding-right: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  @include desktop-down {
+    display: none;
+  }
+}
+
+.results {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 16px;
+
+  @include desktop-down {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include tablet-down {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.activeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+    background: var(--accent);
+  }
+}
+
+.resetLink {
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.drawerFooter {
+  display: flex;
+  gap: 8px;
+}
+
+// --- filtrlar ---
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.segOn {
+  color: #fff !important;
+  background: var(--accent) !important;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.optionOff {
+  color: var(--muted);
+  cursor: default;
+}
+
+.optionName {
+  flex: 1;
+}
+
+.optionCount {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seasonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.chip,
+.chipOn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  svg {
+    width: 17px;
+    height: 17px;
+    color: var(--accent);
+  }
+}
+
+.chipOn {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+// sevimlilar sahifasi: yon panelsiz, 5 ustun
+.gridWide {
+  grid-template-columns: repeat(5, 1fr);
+
+  @include desktop-down {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include tablet-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,303 @@
+@use "@/styles/variables" as *;
+
+.page {
+  @include container;
+
+  padding-top: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.aside {
+  padding: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+
+  div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #fff !important;
+  font-size: 16px !important;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-2);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    span {
+      margin-left: auto;
+      min-width: 22px;
+      padding: 1px 7px;
+      font-size: 12px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  @include tablet-down {
+    flex-direction: row;
+    overflow-x: auto;
+
+    button {
+      white-space: nowrap;
+    }
+  }
+}
+
+.tabOn {
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.logout {
+  margin-top: 8px;
+  color: var(--muted) !important;
+}
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.purchases {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+}
+
+.thumb {
+  width: 60px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.pInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  a {
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.srcFree {
+  color: var(--success) !important;
+  font-weight: 600;
+}
+
+.srcOrder {
+  font-size: 12px !important;
+}
+
+.orders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.order {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  header,
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  header div {
+    display: flex;
+    flex-direction: column;
+
+    span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+  }
+
+  footer {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.orderItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+
+  a {
+    width: 56px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.status {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.pending {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.paid {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.cancelled {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 440px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+
+    input {
+      height: 46px;
+      font-weight: 400;
+    }
+  }
+
+  fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 9px 14px;
+    font-size: 14px;
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+}
+
+.langOn {
+  color: #fff;
+  background: var(--accent) !important;
+}

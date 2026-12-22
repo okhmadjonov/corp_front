@@ -3,38 +3,45 @@
 /* ---------- Dizayn tokenlari ---------- */
 
 :root {
-  --bg: #ffffff;
-  --surface: #f6f6f4;
-  --surface-2: #fafaf8;
-  --border: #e5e5e0;
-  --border-strong: #cfcfc8;
-  --image-bg: #f3f4f7; // mahsulot rasmlari ortidagi fon (asl #eeeff3 dan biroz ochroq)
-
-  --text: #111111;
-  --text-2: #3d3d3d;
-  --muted: #6b7280;
-
-  --accent: #111111;
-  --accent-hover: #333333;
+  /* D&S brendi: burgundy */
+  --accent: #7b1e3a;
+  --accent-hover: #641730;
+  --accent-active: #521226;
+  --accent-soft: #f6e9ed;
+  --accent-softer: #fbf4f6;
   --on-accent: #ffffff;
 
-  --danger: #d6180a;
-  --danger-soft: #fdecea;
-  --success: #1e8e3e;
-  --success-soft: #e8f5ec;
+  --bg: #ffffff;
+  --surface: #f6f4f3;
+  --surface-2: #faf9f8;
+  --border: #ebe7e5;
+  --border-strong: #d6d0cd;
+  --image-bg: #f3f0ef;
+
+  --text: #1c1917;
+  --text-2: #44403c;
+  --muted: #78716c;
+
+  --danger: #c81e1e;
+  --danger-soft: #fdecec;
+  --success: #15803d;
+  --success-soft: #e7f6ec;
   --warning: #b45309;
   --warning-soft: #fdf3e7;
+  --gold: #b8860b;
 
-  --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 10px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 
-  --shadow-sm: 0 1px 2px rgb(17 17 17 / 6%);
-  --shadow: 0 4px 16px -6px rgb(17 17 17 / 14%);
-  --shadow-lg: 0 20px 48px -12px rgb(17 17 17 / 28%);
-  --focus-ring: 0 0 0 3px rgb(17 17 17 / 18%);
+  --shadow-sm: 0 1px 2px rgb(28 25 23 / 6%);
+  --shadow: 0 6px 20px -8px rgb(28 25 23 / 18%);
+  --shadow-lg: 0 24px 56px -16px rgb(28 25 23 / 30%);
+  --focus-ring: 0 0 0 3px rgb(123 30 58 / 22%);
 
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 /* ---------- Asos ---------- */
@@ -93,7 +100,7 @@ button {
 
 ::selection {
   color: #fff;
-  background: #111;
+  background: var(--accent);
 }
 
 /* ---------- Forma elementlari ---------- */
@@ -119,7 +126,7 @@ textarea {
   }
 
   &:hover:not(:disabled) {
-    border-color: #9a9a92;
+    border-color: #a8a29e;
   }
 
   &:focus {
@@ -136,7 +143,7 @@ textarea {
 select {
   padding-right: 38px;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231c1917' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   cursor: pointer;

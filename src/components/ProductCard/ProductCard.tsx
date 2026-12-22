@@ -1,40 +1,72 @@
-import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { FiCheck, FiDownload, FiHeart, FiShoppingBag } from "react-icons/fi";
 import { SmartImage } from "@/components/SmartImage/SmartImage";
-import { mediaUrl } from "@/utils/media";
+import { useI18n } from "@/i18n/i18n";
+import { ageOf, isNew, typeOf, type Product } from "@/mock/data";
+import { useShop } from "@/store/shop";
+import { useProductActions } from "@/store/useProductActions";
 import styles from "./ProductCard.module.scss";
 
-interface Props {
-  to: string;
-  image?: string | null;
-  title: string;
-  brand?: string | null;
-  meta?: string;
-  price?: string;
-  /** narx yo'q bo'lsa kulrang matn */
-  priceMuted?: boolean;
-  action?: ReactNode;
-  /** rasm ustidagi belgi, masalan "Yangi" */
-  badge?: string;
-  priority?: boolean;
-}
+export function ProductCard({ product: p, priority }: { product: Product; priority?: boolean }) {
+  const { t, pick, price } = useI18n();
+  const shop = useShop();
+  const actions = useProductActions();
+  const favorite = shop.isFavorite(p.id);
+  const owned = shop.isOwned(p.id);
+  const inCart = shop.inCart(p.id);
+  const free = p.price === 0;
+  const href = `/p/${p.slug}`;
 
-export function ProductCard({ to, image, title, brand, meta, price, priceMuted, action, badge, priority }: Props) {
   return (
     <article className={styles.card}>
-      <Link to={to} className={styles.link}>
-        <div className={styles.media}>
-          <SmartImage src={image ? mediaUrl(image) : null} alt={title} contain priority={priority} />
-          {badge && <span className={styles.badge}>{badge}</span>}
+      <div className={styles.media}>
+        <Link to={href} tabIndex={-1} aria-hidden="true">
+          <SmartImage src={p.images[0]} alt="" ratio="3 / 4" priority={priority} />
+        </Link>
+        <div className={styles.badges}>
+          {free && <span className={`${styles.badge} ${styles.free}`}>{t("common.free")}</span>}
+          {isNew(p) && <span className={styles.badge}>{t("common.new")}</span>}
         </div>
-        <div className={styles.body}>
-          {brand && <span className={styles.brand}>{brand}</span>}
-          <h3 className={styles.title}>{title}</h3>
-          {meta && <span className={styles.meta}>{meta}</span>}
-          {price && <span className={`${styles.price} ${priceMuted ? styles.muted : ""}`}>{price}</span>}
+        <button
+          type="button"
+          className={`${styles.fav} ${favorite ? styles.favOn : ""}`}
+          onClick={() => actions.toggleFavorite(p)}
+          aria-pressed={favorite}
+          aria-label={favorite ? t("card.removeFavorite") : t("card.addFavorite")}
+        >
+          <FiHeart aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className={styles.body}>
+        <p className={`${styles.price} ${free ? styles.priceFree : ""}`}>{price(p.price)}</p>
+        <Link to={href} className={styles.name}>
+          {pick(p.name)}
+        </Link>
+        <p className={styles.meta}>
+          {pick(ageOf(p.age).name)} · {pick(typeOf(p.type).name)}
+        </p>
+
+        <div className={styles.actions}>
+          {owned ? (
+            <button type="button" className={`${styles.cta} ${styles.ctaOwned}`} onClick={actions.download}>
+              <FiDownload aria-hidden="true" /> {t("product.download")}
+            </button>
+          ) : free ? (
+            <button type="button" className={`${styles.cta} ${styles.ctaSoft}`} onClick={() => actions.getFree(p)}>
+              <FiDownload aria-hidden="true" /> {t("product.getFree")}
+            </button>
+          ) : inCart ? (
+            <Link to="/cart" className={`${styles.cta} ${styles.ctaSoft}`}>
+              <FiCheck aria-hidden="true" /> {t("card.inCart")}
+            </Link>
+          ) : (
+            <button type="button" className={styles.cta} onClick={() => actions.addToCart(p)}>
+              <FiShoppingBag aria-hidden="true" /> {t("card.addToCart")}
+            </button>
+          )}
         </div>
-      </Link>
-      {action && <div className={styles.action}>{action}</div>}
+      </div>
     </article>
   );
 }
