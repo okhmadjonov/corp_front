@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { FiGrid, FiHeart, FiMenu, FiPhone, FiSearch, FiShoppingBag, FiUser, FiX } from "react-icons/fi";
+import { FiGrid, FiHeart, FiMenu, FiMoon, FiPhone, FiSearch, FiShoppingBag, FiSun, FiUser, FiX } from "react-icons/fi";
 import { Logo } from "@/components/Logo/Logo";
 import { useI18n } from "@/i18n/i18n";
 import { GENDERS, SEASONS } from "@/mock/data";
 import { useShop } from "@/store/shop";
 import { catalogUrl } from "@/utils/catalog";
 import { SUPPORT_PHONE, SUPPORT_TEL } from "@/utils/site";
+import { useTheme } from "@/utils/theme";
 import { CatalogDrawer } from "./CatalogDrawer";
 import { LangSwitcher } from "./LangSwitcher";
 import { MegaMenu } from "./MegaMenu";
@@ -15,6 +16,8 @@ import styles from "./Header.module.scss";
 export function Header() {
   const { t, pick } = useI18n();
   const shop = useShop();
+  const { theme, toggle } = useTheme();
+  const themeLabel = theme === "dark" ? t("header.themeLight") : t("header.themeDark");
   const location = useLocation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -91,6 +94,16 @@ export function Header() {
           </form>
 
           <nav className={styles.icons}>
+            <button
+              type="button"
+              className={`${styles.iconLink} ${styles.keep}`}
+              onClick={toggle}
+              aria-label={themeLabel}
+              title={themeLabel}
+            >
+              <span className={styles.iconWrap}>{theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</span>
+              <span className={styles.iconLabel}>{t("header.theme")}</span>
+            </button>
             <NavLink to="/favorites" className={styles.iconLink}>
               <span className={styles.iconWrap}>
                 <FiHeart aria-hidden="true" />
@@ -98,7 +111,7 @@ export function Header() {
               </span>
               <span className={styles.iconLabel}>{t("header.favorites")}</span>
             </NavLink>
-            <NavLink to="/cart" className={styles.iconLink}>
+            <NavLink to="/cart" className={`${styles.iconLink} ${styles.keep}`}>
               <span className={styles.iconWrap}>
                 <FiShoppingBag aria-hidden="true" />
                 {shop.cart.length > 0 && <span className={styles.count}>{shop.cart.length}</span>}

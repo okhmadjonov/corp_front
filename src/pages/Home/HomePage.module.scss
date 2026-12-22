@@ -122,7 +122,7 @@
   height: 48px;
   padding: 0 24px;
   font-weight: 600;
-  color: var(--accent);
+  color: #7b1e3a;
   text-decoration: none;
   background: #fff;
   border-radius: var(--radius);
@@ -370,7 +370,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  color: var(--accent);
+  color: #7b1e3a;
   background: #fff;
   border-radius: 50%;
   transition: transform 0.2s;
@@ -503,7 +503,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   border-radius: var(--radius);
 
@@ -529,7 +529,7 @@
   margin-top: 48px;
   overflow: hidden;
   color: #fff;
-  background: var(--accent);
+  background: #7b1e3a; // brend lentasi — ikkala temada bir xil
   border-radius: var(--radius-xl);
 
   div {

@@ -58,7 +58,7 @@
   cursor: pointer;
 
   &:hover {
-    color: #fff;
+    color: var(--on-accent);
     background: var(--accent);
   }
 

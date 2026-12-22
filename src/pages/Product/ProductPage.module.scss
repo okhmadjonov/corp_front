@@ -43,7 +43,7 @@
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 700;
-  color: #fff;
+  color: var(--on-accent);
   text-transform: uppercase;
   background: var(--accent);
   border-radius: 6px;
@@ -127,7 +127,7 @@
   border-radius: var(--radius-sm);
 
   &:hover {
-    color: #fff;
+    color: var(--on-accent);
     background: var(--accent);
   }
 }

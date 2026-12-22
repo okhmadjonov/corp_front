@@ -16,6 +16,7 @@
   --surface-2: #faf9f8;
   --border: #ebe7e5;
   --border-strong: #d6d0cd;
+  --border-hover: #a8a29e;
   --image-bg: #f3f0ef;
 
   --text: #1c1917;
@@ -42,6 +43,45 @@
 
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  color-scheme: light;
+}
+
+/* Qorong'i tema: <html data-theme="dark"> (ThemeProvider qo'yadi) */
+:root[data-theme="dark"] {
+  --accent: #e7a1b5;
+  --accent-hover: #f0b8c8;
+  --accent-active: #d98aa1;
+  --accent-soft: #3a1a24;
+  --accent-softer: #2a141b;
+  --on-accent: #2a0d17;
+
+  --bg: #120d0f;
+  --surface: #1c1518;
+  --surface-2: #181214;
+  --border: #2f2428;
+  --border-strong: #463840;
+  --border-hover: #6b5a61;
+  --image-bg: #231b1e;
+
+  --text: #f3eef0;
+  --text-2: #d4c9cd;
+  --muted: #a3969b;
+
+  --danger: #f87171;
+  --danger-soft: #3b1618;
+  --success: #4ade80;
+  --success-soft: #132a1c;
+  --warning: #fbbf24;
+  --warning-soft: #33260f;
+  --gold: #e3b341;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow: 0 6px 20px -8px rgb(0 0 0 / 60%);
+  --shadow-lg: 0 24px 56px -16px rgb(0 0 0 / 70%);
+  --focus-ring: 0 0 0 3px rgb(231 161 181 / 30%);
+
+  color-scheme: dark;
 }
 
 /* ---------- Asos ---------- */
@@ -99,7 +139,7 @@ button {
 }
 
 ::selection {
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
 }
 
@@ -126,7 +166,7 @@ textarea {
   }
 
   &:hover:not(:disabled) {
-    border-color: #a8a29e;
+    border-color: var(--border-hover);
   }
 
   &:focus {

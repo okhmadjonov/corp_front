@@ -6,7 +6,7 @@ import styles from "./Logo.module.scss";
 export function LogoMark({ size = 44 }: { size?: number }) {
   return (
     <svg className={styles.mark} width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-      <rect width="48" height="48" rx="12" fill="var(--accent)" />
+      <rect width="48" height="48" rx="12" fill="#7b1e3a" />
       <rect
         x="4.5" y="4.5" width="39" height="39" rx="8.5"
         fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 2.4"
