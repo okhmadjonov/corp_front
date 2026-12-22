@@ -275,28 +275,24 @@ $topbar-height: 36px;
   background: none;
   border: 0;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 68px;
-  padding: 4px 6px;
-  font-size: 12px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
   color: var(--text-2);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
+  transition: background 0.15s, color 0.15s;
 
   &:hover,
   &:global(.active) {
     color: var(--accent);
+    background: var(--accent-softer);
   }
 
   @include tablet-down {
-    min-width: 0;
-
-    .iconLabel {
-      display: none;
-    }
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -309,12 +305,6 @@ $topbar-height: 36px;
   }
 }
 
-.iconLabel {
-  max-width: 80px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 .count {
   position: absolute;

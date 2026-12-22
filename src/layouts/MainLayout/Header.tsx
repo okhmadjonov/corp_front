@@ -102,27 +102,28 @@ export function Header() {
               title={themeLabel}
             >
               <span className={styles.iconWrap}>{theme === "dark" ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</span>
-              <span className={styles.iconLabel}>{t("header.theme")}</span>
             </button>
-            <NavLink to="/favorites" className={styles.iconLink}>
+            <NavLink to="/favorites" className={styles.iconLink} aria-label={t("header.favorites")} title={t("header.favorites")}>
               <span className={styles.iconWrap}>
                 <FiHeart aria-hidden="true" />
                 {shop.favorites.length > 0 && <span className={styles.count}>{shop.favorites.length}</span>}
               </span>
-              <span className={styles.iconLabel}>{t("header.favorites")}</span>
             </NavLink>
-            <NavLink to="/cart" className={`${styles.iconLink} ${styles.keep}`}>
+            <NavLink to="/cart" className={`${styles.iconLink} ${styles.keep}`} aria-label={t("header.cart")} title={t("header.cart")}>
               <span className={styles.iconWrap}>
                 <FiShoppingBag aria-hidden="true" />
                 {shop.cart.length > 0 && <span className={styles.count}>{shop.cart.length}</span>}
               </span>
-              <span className={styles.iconLabel}>{t("header.cart")}</span>
             </NavLink>
-            <NavLink to={shop.user ? "/profile" : "/login"} className={styles.iconLink}>
+            <NavLink
+              to={shop.user ? "/profile" : "/login"}
+              className={styles.iconLink}
+              aria-label={firstName ?? t("header.login")}
+              title={firstName ?? t("header.login")}
+            >
               <span className={styles.iconWrap}>
                 <FiUser aria-hidden="true" />
               </span>
-              <span className={styles.iconLabel}>{firstName ?? t("header.login")}</span>
             </NavLink>
           </nav>
         </div>
