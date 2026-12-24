@@ -76,6 +76,7 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <span>© {year} D&amp;S. {t("footer.rights")}</span>
+          {import.meta.env.VITE_TEST_SITE !== "false" && <span>{t("testSite.footer")}</span>}
         </div>
       </div>
     </footer>

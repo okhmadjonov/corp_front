@@ -120,6 +120,10 @@
 }
 
 .bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  justify-content: space-between;
   padding: 20px 0;
   font-size: 13px;
   border-top: 1px solid rgb(255 255 255 / 10%);

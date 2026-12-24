@@ -9,6 +9,8 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import styles from "./MainLayout.module.scss";
 
+const TEST_SITE = import.meta.env.VITE_TEST_SITE !== "false";
+
 export default function MainLayout() {
   const { pathname, hash } = useLocation();
   const { t } = useI18n();
@@ -23,13 +25,23 @@ export default function MainLayout() {
   return (
     <ToastProvider>
       <div className={styles.shell}>
-        {isDemo() && (
-          <div className={styles.demoBar} role="status">
+        {/* Sinov sayti ogohlantirishi: har doim ko'rinadi (yopilmaydi). O'chirish: VITE_TEST_SITE=false */}
+        {(TEST_SITE || isDemo()) && (
+          <div className={styles.demoBar} role="note">
             <FiInfo aria-hidden="true" />
-            <span>{t("demo.banner")}</span>
-            <button type="button" onClick={() => window.location.reload()}>
-              {t("demo.reconnect")}
-            </button>
+            <span>
+              {TEST_SITE && (
+                <>
+                  <b>{t("testSite.title")}</b> {t("testSite.text")}
+                </>
+              )}
+              {isDemo() && <> {t("demo.banner")}</>}
+            </span>
+            {isDemo() && (
+              <button type="button" onClick={() => window.location.reload()}>
+                {t("demo.reconnect")}
+              </button>
+            )}
           </div>
         )}
         <Header />
