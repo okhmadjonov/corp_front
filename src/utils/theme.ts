@@ -2,10 +2,10 @@ import { useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
-const KEY = "ds_theme";
+const KEY = "ds_theme_v2"; // v2: eski saqlangan tanlov e'tiborsiz, hamma yorug' temadan boshlaydi
 const listeners = new Set<() => void>();
 
-/** Saqlangan tanlov, bo'lmasa — tizim sozlamasi */
+/** Saqlangan tanlov, bo'lmasa — yorug' (day) tema */
 function initial(): Theme {
   try {
     const saved = localStorage.getItem(KEY);
@@ -13,7 +13,7 @@ function initial(): Theme {
   } catch {
     // localStorage yopiq bo'lishi mumkin
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 let current: Theme = initial();
