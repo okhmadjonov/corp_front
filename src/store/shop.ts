@@ -17,6 +17,8 @@ export interface OrderItem {
 }
 
 export interface Order {
+  /** live: backend id (bekor qilish uchun) */
+  id?: string;
   number: number;
   items: OrderItem[];
   total: number;
@@ -67,6 +69,10 @@ export interface ShopApi extends ShopState {
   getFree: (productId: string) => Promise<void>;
   /** Savatdan Pending buyurtma yaratadi, raqamini qaytaradi */
   checkout: () => Promise<number>;
+  /** Faqat "To'lov kutilmoqda" buyurtmani bekor qilish */
+  cancelOrder: (orderNumber: number) => Promise<void>;
+  /** Parolni almashtirish (live: boshqa qurilmalardagi sessiyalar yopiladi) */
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   /** Faqat demo: admin o'rniga buyurtmani Paid qilish -> Purchase (Source = Order) */
   markPaid?: (orderNumber: number) => void;
   /** Xarid qilingan lekalo fayllarini yuklab olish (fileId berilmasa — hammasi). Demo'da false qaytaradi */

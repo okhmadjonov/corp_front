@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { ApiError } from "@/api/errors";
 import { findProduct } from "@/mock/data";
 import { ShopContext, type ShopApi, type ShopState } from "./shop";
 
@@ -78,6 +79,18 @@ export function DemoShopProvider({ children }: { children: ReactNode }) {
           orders: [{ number, items, total, status: "Pending", createdAt: now() }, ...s.orders],
         }));
         return number;
+      },
+      cancelOrder: async (orderNumber) => {
+        await wait(300);
+        setState((s) => ({
+          ...s,
+          orders: s.orders.map((o) => (o.number === orderNumber && o.status === "Pending" ? { ...o, status: "Cancelled" } : o)),
+        }));
+      },
+      // demo'da parol saqlanmaydi (istalgan parol bilan kiriladi) — faqat qoidalar tekshiriladi
+      changePassword: async (currentPassword, newPassword) => {
+        await wait(400);
+        if (newPassword === currentPassword) throw new ApiError(400, "Yangi parol eskisidan farq qilsin");
       },
       markPaid: (orderNumber) =>
         setState((s) => {

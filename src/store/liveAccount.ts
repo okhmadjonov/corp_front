@@ -27,6 +27,7 @@ export interface MyPurchaseVm {
   files: FileVm[];
 }
 export interface OrderVm {
+  id: string;
   number: number;
   status: OrderStatus;
   totalAmount: number;
@@ -68,6 +69,7 @@ export const toPurchase = (p: MyPurchaseVm): Purchase => ({
 });
 
 export const toOrder = (o: OrderVm): Order => ({
+  id: o.id,
   number: o.number,
   status: o.status,
   total: o.totalAmount,

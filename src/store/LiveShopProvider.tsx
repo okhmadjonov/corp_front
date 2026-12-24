@@ -121,6 +121,16 @@ export function LiveShopProvider({ initial, children }: { initial: ShopState; ch
         setState((s) => ({ ...s, cart: [], orders: [toOrder(data), ...s.orders] }));
         return data.number;
       },
+      cancelOrder: async (orderNumber) => {
+        const order = state.orders.find((o) => o.number === orderNumber);
+        if (!order?.id) return;
+        const { data } = await http.post<OrderVm>(`/orders/${order.id}/cancel`);
+        const updated = toOrder(data);
+        setState((s) => ({ ...s, orders: s.orders.map((o) => (o.number === orderNumber ? updated : o)) }));
+      },
+      changePassword: async (currentPassword, newPassword) => {
+        await http.post("/auth/change-password", { currentPassword, newPassword });
+      },
       download: async (productId, fileId) => {
         let purchase = state.purchases.find((p) => p.productId === productId);
         if (!purchase?.files) {

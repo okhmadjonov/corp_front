@@ -12,6 +12,7 @@ import { useShop, type OrderStatus } from "@/store/shop";
 import { useProductActions } from "@/store/useProductActions";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import { formatPhone } from "@/utils/format";
+import { ChangePasswordForm } from "./ChangePasswordForm";
 import styles from "./ProfilePage.module.scss";
 
 const TABS = ["purchases", "orders", "settings"] as const;
@@ -30,6 +31,20 @@ export default function ProfilePage() {
   const toast = useToast();
   const actions = useProductActions();
   const [saving, setSaving] = useState(false);
+  const [cancelling, setCancelling] = useState<number | null>(null);
+
+  const cancelOrder = async (n: number) => {
+    if (!window.confirm(t("profile.cancelConfirm", { n }))) return;
+    setCancelling(n);
+    try {
+      await shop.cancelOrder(n);
+      toast.info(t("profile.orderCancelled"));
+    } catch (err) {
+      actions.fail(err);
+    } finally {
+      setCancelling(null);
+    }
+  };
   const [params, setParams] = useSearchParams();
   const tab: Tab = TABS.includes(params.get("tab") as Tab) ? (params.get("tab") as Tab) : "purchases";
   const [name, setName] = useState(shop.user?.fullName ?? "");
@@ -176,20 +191,32 @@ export default function ProfilePage() {
                       <span>
                         {t("cart.total")}: <b>{price(o.total)}</b>
                       </span>
-                      {o.status === "Pending" && shop.markPaid && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => {
-                            shop.markPaid?.(o.number);
-                            toast.success(t("profile.paidNow"), {
-                              label: t("profile.purchases"),
-                              to: "/profile",
-                            });
-                          }}
-                        >
-                          {t("profile.demoPay")}
-                        </Button>
+                      {o.status === "Pending" && (
+                        <div className={styles.orderActions}>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            loading={cancelling === o.number}
+                            onClick={() => cancelOrder(o.number)}
+                          >
+                            {t("profile.cancelOrder")}
+                          </Button>
+                          {shop.markPaid && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => {
+                                shop.markPaid?.(o.number);
+                                toast.success(t("profile.paidNow"), {
+                                  label: t("profile.purchases"),
+                                  to: "/profile",
+                                });
+                              }}
+                            >
+                              {t("profile.demoPay")}
+                            </Button>
+                          )}
+                        </div>
                       )}
                     </footer>
                   </li>
@@ -198,49 +225,53 @@ export default function ProfilePage() {
             ))}
 
           {tab === "settings" && (
-            <form
-              className={styles.settings}
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (name.trim().length < 2) return;
-                setSaving(true);
-                try {
-                  await shop.updateName(name.trim());
-                  toast.success(t("profile.saved"));
-                } catch (err) {
-                  actions.fail(err);
-                } finally {
-                  setSaving(false);
-                }
-              }}
-            >
-              <label>
-                {t("auth.fullName")}
-                <input value={name} onChange={(e) => setName(e.target.value)} />
-              </label>
-              <label>
-                {t("auth.phone")}
-                <input value={`+998 ${formatPhone(shop.user.phone.slice(3))}`} disabled />
-              </label>
-              <fieldset>
-                <legend>{t("profile.language")}</legend>
-                <div className={styles.langs}>
-                  {LANGS.map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      className={l === lang ? styles.langOn : undefined}
-                      onClick={() => setLang(l)}
-                    >
-                      {LANG_LABELS[l].name}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <Button type="submit" loading={saving}>
-                OK
-              </Button>
-            </form>
+            <div className={styles.settingsGroup}>
+              <form
+                className={styles.settings}
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (name.trim().length < 2) return;
+                  setSaving(true);
+                  try {
+                    await shop.updateName(name.trim());
+                    toast.success(t("profile.saved"));
+                  } catch (err) {
+                    actions.fail(err);
+                  } finally {
+                    setSaving(false);
+                  }
+                }}
+              >
+                <label>
+                  {t("auth.fullName")}
+                  <input value={name} onChange={(e) => setName(e.target.value)} />
+                </label>
+                <label>
+                  {t("auth.phone")}
+                  <input value={`+998 ${formatPhone(shop.user.phone.slice(3))}`} disabled />
+                </label>
+                <fieldset>
+                  <legend>{t("profile.language")}</legend>
+                  <div className={styles.langs}>
+                    {LANGS.map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        className={l === lang ? styles.langOn : undefined}
+                        onClick={() => setLang(l)}
+                      >
+                        {LANG_LABELS[l].name}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <Button type="submit" loading={saving}>
+                  OK
+                </Button>
+              </form>
+              <hr className={styles.settingsDivider} />
+              <ChangePasswordForm />
+            </div>
           )}
         </section>
       </div>

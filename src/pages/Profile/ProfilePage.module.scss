@@ -303,3 +303,41 @@
   color: var(--on-accent);
   background: var(--accent) !important;
 }
+
+.subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.note {
+  margin: -8px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.formError {
+  margin: 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.settingsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.settingsDivider {
+  max-width: 440px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.orderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
