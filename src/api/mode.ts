@@ -13,6 +13,11 @@ let mode: ApiMode = "demo";
 
 export const getMode = () => mode;
 export const isDemo = () => mode === "demo";
+/**
+ * VITE_DEMO=true: namunaviy katalog ataylab yoqilgan (backendda lekalolar hali to'ldirilmagan).
+ * Backend umuman so'ralmaydi. Admin paneldan lekalolar qo'shilgach — .env.production dan olib tashlab, qayta build.
+ */
+export const isForcedDemo = () => import.meta.env.VITE_DEMO === "true";
 /** Live yuklashda xato bo'lsa demo'ga o'tish uchun */
 export const setMode = (next: ApiMode) => {
   mode = next;

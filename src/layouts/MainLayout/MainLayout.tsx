@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { FiInfo } from "react-icons/fi";
-import { isDemo } from "@/api/mode";
+import { isDemo, isForcedDemo } from "@/api/mode";
 import { ToastProvider } from "@/components/Toast/ToastProvider";
 import { useI18n } from "@/i18n/i18n";
 import { BottomNav } from "./BottomNav";
@@ -35,9 +35,9 @@ export default function MainLayout() {
                   <b>{t("testSite.title")}</b> {t("testSite.text")}
                 </>
               )}
-              {isDemo() && <> {t("demo.banner")}</>}
+              {isDemo() && <> {t(isForcedDemo() ? "demo.sample" : "demo.banner")}</>}
             </span>
-            {isDemo() && (
+            {isDemo() && !isForcedDemo() && (
               <button type="button" onClick={() => window.location.reload()}>
                 {t("demo.reconnect")}
               </button>
