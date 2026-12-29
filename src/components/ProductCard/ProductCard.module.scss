@@ -81,7 +81,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text);
+  color: #1f1a1c;
   background: rgb(255 255 255 / 86%);
   border: 0;
   border-radius: 999px;
@@ -283,4 +283,56 @@
   color: #fff;
   background: var(--success);
   border-color: var(--success);
+}
+
+// --- tezkor ko'rish: faqat sichqoncha bor qurilmalarda, kartochka ustiga kelganda ---
+.quick {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1f1a1c;
+  background: rgb(255 255 255 / 90%);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s, transform 0.2s, background 0.2s, color 0.2s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+  }
+
+  &:hover {
+    color: #fff;
+    background: #7b1e3a;
+
+    svg {
+      color: #fff;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .quick {
+    display: inline-flex;
+  }
+
+  .card:hover .quick,
+  .quick:focus-visible {
+    opacity: 1;
+    transform: none;
+  }
 }

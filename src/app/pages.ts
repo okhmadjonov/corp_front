@@ -9,3 +9,4 @@ export const FavoritesPage = lazy(() => import("@/pages/Favorites/FavoritesPage"
 export const AuthPage = lazy(() => import("@/pages/Auth/AuthPage"));
 export const ProfilePage = lazy(() => import("@/pages/Profile/ProfilePage"));
 export const HelpPage = lazy(() => import("@/pages/Help/HelpPage"));
+export const CollectionPage = lazy(() => import("@/pages/Collection/CollectionPage"));

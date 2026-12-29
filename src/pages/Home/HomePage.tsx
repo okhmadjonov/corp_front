@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiSearch, FiShoppingBag } from "react-icons/fi";
 import {
   PiClockCounterClockwise,
+  PiNeedle,
+  PiTShirt,
   PiFilePdf,
   PiListNumbers,
   PiPrinter,
@@ -10,6 +12,7 @@ import {
   PiRuler,
   PiScissors,
 } from "react-icons/pi";
+import { CollectionCards } from "@/components/CollectionCards/CollectionCards";
 import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
 import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { SeasonIcon } from "@/components/SeasonIcon/SeasonIcon";
@@ -27,6 +30,8 @@ import {
   type Product,
 } from "@/mock/data";
 import { catalogUrl, filterProducts, sortProducts } from "@/utils/catalog";
+import { collectionProducts, findCollection } from "@/utils/collections";
+import { useRecentlyViewed } from "@/utils/recent";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "./HomePage.module.scss";
 
@@ -249,9 +254,60 @@ function Reviews() {
   );
 }
 
+/** "Birinchi marta tikayapsizmi?" — oson turlar, tekinlar birinchi */
+function Beginner() {
+  const { t, pick, price } = useI18n();
+  const picks = collectionProducts(findCollection("beginners")!).slice(0, 3);
+  if (picks.length === 0) return null;
+  const tips = [
+    { icon: PiTShirt, n: 1 },
+    { icon: PiPrinter, n: 2 },
+    { icon: PiNeedle, n: 3 },
+  ] as const;
+
+  return (
+    <section className={`${styles.section} ${styles.beginner}`} data-reveal>
+      <div className={styles.beginnerText}>
+        <p className="eyebrow">{t("home.beginner.eyebrow")}</p>
+        <h2 className={styles.h2}>{t("home.beginner.title")}</h2>
+        <p className={styles.lead}>{t("home.beginner.text")}</p>
+        <ul className={styles.beginnerTips}>
+          {tips.map(({ icon: Icon, n }) => (
+            <li key={n}>
+              <Icon aria-hidden="true" />
+              <span>{t(`home.beginner.tip${n}` as DictKey)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.beginnerBtns}>
+          <Link to="/collections/beginners" className={styles.btnPrimary}>
+            {t("home.beginner.cta")} <FiArrowRight aria-hidden="true" />
+          </Link>
+          <Link to="/help/measure" className={styles.btnGhost}>
+            {t("home.beginner.measure")}
+          </Link>
+        </div>
+      </div>
+      <div className={styles.beginnerPicks}>
+        {picks.map((p, i) => (
+          <Link key={p.id} to={`/p/${p.slug}`} className={styles.pick} style={{ ["--r" as string]: `${(i - 1) * 3}deg` }}>
+            <span className={styles.pickImg}>
+              <img src={p.images[0]?.replace("w=800", "w=400")} alt="" loading="lazy" />
+              {p.price === 0 && <span className={styles.pickFree}>{t("common.free")}</span>}
+            </span>
+            <b>{pick(p.name)}</b>
+            <span className={p.price === 0 ? styles.pickPriceFree : undefined}>{price(p.price)}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const { t, pick } = useI18n();
   useDocumentTitle();
+  const recent = useRecentlyViewed();
 
   const newest = sortProducts(PRODUCTS, "new").slice(0, 10);
   const newestIds = new Set(newest.map((p) => p.id));
@@ -336,6 +392,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <ProductRail eyebrow={t("recent.eyebrow")} title={t("recent.title")} products={recent} />
+
       <ProductRail eyebrow={t("home.eyebrow.new")} title={t("home.new")} products={newest} moreTo={catalogUrl()} />
 
       <Inside />
@@ -357,6 +415,18 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className={styles.section} data-reveal>
+        <div className={styles.headRow}>
+          <SectionHead eyebrow={t("coll.eyebrow")} title={t("coll.homeTitle")} />
+          <Link to="/collections" className={styles.headLink}>
+            {t("common.viewAll")} <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+        <CollectionCards />
+      </section>
+
+      <Beginner />
 
       <ProductRail
         eyebrow={t("home.eyebrow.free")}

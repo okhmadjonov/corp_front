@@ -1200,3 +1200,177 @@
     transform: scaleX(1);
   }
 }
+
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: var(--accent-softer);
+    border-color: var(--accent);
+  }
+}
+
+// --- "Birinchi marta tikayapsizmi?" — qog'oz varaq ustida ---
+.beginner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius-xl);
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 28px 20px;
+  }
+}
+
+.beginnerTips {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 22px 0 26px;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+
+  svg {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    color: var(--accent);
+    background: var(--paper-piece);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+}
+
+.beginnerBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.beginnerPicks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @include mobile-down {
+    gap: 10px;
+  }
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--paper-piece);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 30px -18px rgb(60 10 30 / 45%);
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  b {
+    display: -webkit-box;
+    margin-top: 6px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  > span:last-child {
+    font-weight: 700;
+  }
+
+  &:hover {
+    box-shadow: 0 20px 40px -18px rgb(60 10 30 / 55%);
+    transform: rotate(0deg) translateY(-6px);
+  }
+
+  @include mobile-down {
+    padding: 6px 6px 10px;
+    font-size: 12px;
+
+    b {
+      font-size: 12px;
+    }
+  }
+}
+
+.pickImg {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--image-bg);
+  border-radius: calc(var(--radius) - 4px);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.pickFree {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 7px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #15803d;
+  border-radius: 999px;
+}
+
+.pickPriceFree {
+  color: var(--success);
+}

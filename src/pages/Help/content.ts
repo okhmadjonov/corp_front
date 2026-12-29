@@ -4,8 +4,8 @@
  * {phone} — qo'llab-quvvatlash raqami bilan almashtiriladi.
  */
 
-export type HelpKey = "print" | "faq" | "offer" | "privacy";
-export const HELP_KEYS: HelpKey[] = ["print", "faq", "offer", "privacy"];
+export type HelpKey = "print" | "measure" | "fabric" | "faq" | "offer" | "privacy";
+export const HELP_KEYS: HelpKey[] = ["print", "measure", "fabric", "faq", "offer", "privacy"];
 
 export interface HelpBlock {
   h?: string;
@@ -48,6 +48,56 @@ export const HELP: Record<Lang3, Record<HelpKey, HelpDoc>> = {
             "Katta formatli plotterda ham chop ettirish mumkin — masshtab 100% bo'lishi shart.",
             "Lekalo qog'ozini qalinroq qog'ozga ko'chirib olsangiz, uni ko'p marta ishlatasiz.",
             "Savol tug'ilsa, {phone} raqamiga qo'ng'iroq qiling.",
+          ],
+        },
+      ],
+    },
+    measure: {
+      nav: "O'lchov olish",
+      title: "O'lchamni qanday to'g'ri olish kerak",
+      lead: "To'g'ri o'lcham — chiroyli o'tirgan kiyimning asosi. Santimetr lentani tanaga zich, lekin tortmasdan tuting; yupqa kiyimda yoki ichki kiyimda o'lchang.",
+      blocks: [
+        {
+          steps: [
+            ["Ko'krak aylanasi", "Lentani ko'krakning eng bo'rtib chiqqan nuqtalari va kurak orqali gorizontal o'tkazing. Lekalo o'lchami odatda shu aylananing yarmiga teng: 96 sm → 48-o'lcham."],
+            ["Bel aylanasi", "Belning eng ingichka joyidan, kindikdan biroz yuqorida o'lchang. Nafasni ushlamang."],
+            ["Bo'ksa aylanasi", "Dumbaning eng bo'rtib chiqqan joyidan gorizontal o'lchang. Shim va yubka uchun shu o'lcham asosiy hisoblanadi."],
+            ["Bo'y va uzunliklar", "Bo'yni devorga orqa bilan turib, oyoq yalang holda o'lchang. Yeng uzunligi — yelka uchidan bilakkacha, bukilgan qo'lda."],
+            ["Bolalar uchun", "Bolalar lekalolari bo'y bo'yicha beriladi (masalan, 110, 116, 122 sm). Bo'y ikki o'lcham orasida bo'lsa, kattasini tanlang — bola tez o'sadi."],
+          ],
+        },
+        {
+          h: "Ikki o'lcham orasida bo'lsangiz",
+          list: [
+            "Ko'ylak va kofta — ko'krak aylanasi bo'yicha tanlang, belni keyin toraytirish oson.",
+            "Shim va yubka — bo'ksa aylanasi bo'yicha tanlang.",
+            "Palto va kurtka — ichiga issiq kiyim kiyilishini hisobga olib, bir o'lcham katta oling.",
+            "Mahsulot sahifasidagi «O'lchamingizni toping» kalkulyatori taxminiy o'lchamni ko'rsatadi.",
+          ],
+        },
+      ],
+    },
+    fabric: {
+      nav: "Mato tanlash",
+      title: "Lekalo uchun mato qanday tanlanadi",
+      lead: "Bir xil lekalo turli matoda butunlay boshqacha ko'rinadi. Mato turini kiyim vazifasi va mavsumiga qarab tanlang.",
+      blocks: [
+        {
+          h: "Kiyim turi bo'yicha",
+          list: [
+            "Ko'ylak va bluzka — shtapel, paxta, krep, shifon (yozga), viskoza.",
+            "Futbolka va xudi — trikotaj: kulirka, futer, ribana. Cho'ziluvchan mato uchun maxsus igna ishlating.",
+            "Shim va yubka — kostyumbop mato, gabardin, jinsi, zich zig'ir.",
+            "Palto va kurtka — palto matosi, drap, kashemir aralashmasi; albatta astar bilan.",
+            "Bolalar kiyimi — tabiiy, yumshoq va yuviladigan matolar: paxta, flanel, trikotaj.",
+          ],
+        },
+        {
+          h: "Bichishdan oldin",
+          steps: [
+            ["Matoni yuvib, dazmollang", "Paxta va zig'ir yuvilganda kirishadi. Bichishdan oldin yuvib quriting, so'ng dazmollang."],
+            ["Ip yo'nalishini toping", "Mato chetiga (kromkaga) parallel yo'nalish — ip yo'nalishi. Lekalodagi strelkani shunga moslang."],
+            ["Mato sarfini hisoblang", "Taxminan: ko'ylak uchun 2–3 m, shim uchun 1,2–1,5 m, palto uchun 2,5–3 m (eni 150 sm bo'lganda). Aniq sarf lekalo yo'riqnomasida keltiriladi."],
           ],
         },
       ],
@@ -124,6 +174,56 @@ export const HELP: Record<Lang3, Record<HelpKey, HelpDoc>> = {
         },
       ],
     },
+    measure: {
+      nav: "Как снять мерки",
+      title: "Как правильно снять мерки",
+      lead: "Точные мерки — основа хорошо сидящей вещи. Держите сантиметровую ленту плотно, но не натягивайте; измеряйте в тонкой одежде или белье.",
+      blocks: [
+        {
+          steps: [
+            ["Обхват груди", "Проведите ленту горизонтально через самые выступающие точки груди и лопатки. Размер лекала обычно равен половине обхвата: 96 см → 48 размер."],
+            ["Обхват талии", "Измерьте по самому узкому месту, чуть выше пупка. Не задерживайте дыхание."],
+            ["Обхват бёдер", "Измерьте горизонтально по самым выступающим точкам ягодиц. Для брюк и юбок это основная мерка."],
+            ["Рост и длины", "Рост измеряйте стоя спиной к стене, без обуви. Длина рукава — от конца плеча до запястья по согнутой руке."],
+            ["Для детей", "Детские лекала даются по росту (например, 110, 116, 122 см). Если рост между размерами, берите больший — дети быстро растут."],
+          ],
+        },
+        {
+          h: "Если вы между размерами",
+          list: [
+            "Платья и блузки — выбирайте по обхвату груди, талию легко ушить.",
+            "Брюки и юбки — по обхвату бёдер.",
+            "Пальто и куртки — на размер больше, с учётом тёплой одежды под низ.",
+            "Калькулятор «Подберите размер» на странице лекала покажет примерный размер.",
+          ],
+        },
+      ],
+    },
+    fabric: {
+      nav: "Выбор ткани",
+      title: "Как выбрать ткань для лекала",
+      lead: "Одно и то же лекало в разных тканях выглядит совсем по-разному. Выбирайте ткань по назначению вещи и сезону.",
+      blocks: [
+        {
+          h: "По типу одежды",
+          list: [
+            "Платья и блузки — штапель, хлопок, креп, шифон (летом), вискоза.",
+            "Футболки и худи — трикотаж: кулирка, футер, рибана. Для эластичных тканей используйте специальную иглу.",
+            "Брюки и юбки — костюмная ткань, габардин, джинса, плотный лён.",
+            "Пальто и куртки — пальтовая ткань, драп, смесь с кашемиром; обязательно с подкладкой.",
+            "Детская одежда — натуральные, мягкие, хорошо стирающиеся ткани: хлопок, фланель, трикотаж.",
+          ],
+        },
+        {
+          h: "Перед раскроем",
+          steps: [
+            ["Постирайте и отутюжьте ткань", "Хлопок и лён садятся при стирке. Постирайте и высушите ткань до раскроя, затем отутюжьте."],
+            ["Найдите долевую нить", "Направление, параллельное кромке, — долевая нить. Совместите с ней стрелку на лекале."],
+            ["Рассчитайте расход", "Примерно: платье 2–3 м, брюки 1,2–1,5 м, пальто 2,5–3 м (при ширине 150 см). Точный расход указан в инструкции к лекалу."],
+          ],
+        },
+      ],
+    },
     faq: {
       nav: "Частые вопросы",
       title: "Частые вопросы",
@@ -193,6 +293,56 @@ export const HELP: Record<Lang3, Record<HelpKey, HelpDoc>> = {
         {
           h: "Handy tips",
           list: ["You can also print on a large-format plotter — keep the scale at 100%.", "Trace the pattern onto thicker paper so it lasts longer.", "Questions? Call {phone}."],
+        },
+      ],
+    },
+    measure: {
+      nav: "Taking measurements",
+      title: "How to take your measurements",
+      lead: "Accurate measurements are the key to a good fit. Hold the tape snug but not tight, and measure over thin clothing or underwear.",
+      blocks: [
+        {
+          steps: [
+            ["Bust", "Run the tape horizontally around the fullest part of the bust and across the shoulder blades. The pattern size is usually half of it: 96 cm → size 48."],
+            ["Waist", "Measure at the narrowest point, slightly above the navel. Don't hold your breath."],
+            ["Hips", "Measure horizontally around the fullest part of the seat. This is the key measurement for trousers and skirts."],
+            ["Height and lengths", "Measure height barefoot with your back against a wall. Sleeve length runs from the shoulder tip to the wrist with the arm bent."],
+            ["For kids", "Kids' patterns are sized by height (e.g. 110, 116, 122 cm). If the child is between sizes, choose the larger one — kids grow fast."],
+          ],
+        },
+        {
+          h: "If you are between sizes",
+          list: [
+            "Dresses and blouses — choose by bust; the waist is easy to take in.",
+            "Trousers and skirts — choose by hips.",
+            "Coats and jackets — go one size up to allow for warm layers.",
+            "The «Find your size» calculator on the pattern page suggests an approximate size.",
+          ],
+        },
+      ],
+    },
+    fabric: {
+      nav: "Choosing fabric",
+      title: "How to choose fabric for a pattern",
+      lead: "The same pattern looks completely different in different fabrics. Choose by the garment's purpose and season.",
+      blocks: [
+        {
+          h: "By garment type",
+          list: [
+            "Dresses and blouses — rayon challis, cotton, crepe, chiffon (summer), viscose.",
+            "T-shirts and hoodies — knits: jersey, fleece-back, rib. Use a ballpoint/stretch needle.",
+            "Trousers and skirts — suiting, gabardine, denim, heavy linen.",
+            "Coats and jackets — coating, wool melton, cashmere blends; always lined.",
+            "Kidswear — natural, soft, washable fabrics: cotton, flannel, jersey.",
+          ],
+        },
+        {
+          h: "Before cutting",
+          steps: [
+            ["Wash and press the fabric", "Cotton and linen shrink when washed. Pre-wash and dry the fabric before cutting, then press it."],
+            ["Find the grainline", "The direction parallel to the selvedge is the grainline. Align the arrow on the pattern with it."],
+            ["Estimate yardage", "Roughly: dress 2–3 m, trousers 1.2–1.5 m, coat 2.5–3 m (150 cm wide). The exact amount is in the pattern instructions."],
+          ],
         },
       ],
     },

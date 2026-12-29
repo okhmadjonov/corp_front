@@ -19,19 +19,11 @@ import { ageOf, findProduct, genderOf, GENDERS, isNew, PRODUCTS, SEASONS, typeOf
 import { useShop } from "@/store/shop";
 import { useProductActions } from "@/store/useProductActions";
 import { catalogUrl } from "@/utils/catalog";
+import { rememberViewed, useRecentlyViewed } from "@/utils/recent";
+import { fitBy, sizeSteps, suggestSize } from "@/utils/sizes";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
+import { SizeFinder } from "./SizeFinder";
 import styles from "./ProductPage.module.scss";
-
-/** "42–56" → [42, 44, …, 56]; bolalar bo'yi "104–146" → 6 sm qadam. Tushunarsiz bo'lsa — bo'sh */
-function sizeSteps(range: string): number[] {
-  const m = range.match(/(\d+)\s*[–-]\s*(\d+)/);
-  if (!m) return [];
-  const a = Number(m[1]);
-  const b = Number(m[2]);
-  const step = b > 66 ? 6 : 2;
-  if (b <= a || (b - a) % step !== 0 || (b - a) / step > 12) return [];
-  return Array.from({ length: (b - a) / step + 1 }, (_, i) => a + i * step);
-}
 
 export default function ProductPage() {
   const { slug = "" } = useParams();
@@ -61,6 +53,16 @@ export default function ProductPage() {
   }, [p?.id]);
   useDocumentTitle(p ? pick(p.name) : t("product.notFound"));
 
+  const recent = useRecentlyViewed(slug);
+  const found = base !== undefined;
+  useEffect(() => {
+    if (found) rememberViewed(slug);
+  }, [slug, found]);
+
+  // o'lcham kalkulyatori: kiritilgan qiymat lekalo almashsa tozalanadi
+  const [measure, setMeasure] = useState({ slug, value: "" });
+  const measureValue = measure.slug === slug ? measure.value : "";
+
   if (!p) {
     return (
       <div className={styles.page}>
@@ -84,6 +86,8 @@ export default function ProductPage() {
   const favorite = shop.isFavorite(p.id);
   const totalPages = p.files.reduce((n, f) => n + f.pages, 0);
   const sizes = sizeSteps(p.sizeRange);
+  const by = fitBy(p);
+  const fit = measureValue ? suggestSize(p, Number(measureValue)) : null;
 
   const similar = PRODUCTS.filter((x) => x.id !== p.id && (x.type === p.type || x.age === p.age)).slice(0, 10);
 
@@ -136,11 +140,21 @@ export default function ProductPage() {
               <span>{t("product.sizes")}</span>
               <ul>
                 {sizes.map((n) => (
-                  <li key={n}>{n}</li>
+                  <li key={n} className={fit?.inRange && fit.size === n ? styles.sizeOn : undefined}>
+                    {n}
+                  </li>
                 ))}
               </ul>
             </div>
           )}
+
+          <SizeFinder
+            by={by}
+            value={measureValue}
+            onChange={(value) => setMeasure({ slug, value })}
+            result={fit}
+            range={p.sizeRange}
+          />
 
           <div className={styles.buyBox} ref={buyRef}>
             <p className={`${styles.price} ${free ? styles.priceFree : ""}`}>{price(p.price)}</p>
@@ -266,6 +280,7 @@ export default function ProductPage() {
       </div>
 
       <ProductRail title={t("product.similar")} products={similar} />
+      <ProductRail eyebrow={t("recent.eyebrow")} title={t("recent.title")} products={recent} />
 
       <div className={`${styles.stickyBar} ${barOn ? styles.stickyOn : ""}`} aria-hidden={!barOn}>
         <div className={styles.stickyInner}>

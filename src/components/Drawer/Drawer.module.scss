@@ -49,6 +49,29 @@
   animation: fromBottom 0.25s ease-out;
 }
 
+// markazdagi oyna (tezkor ko'rish); telefonda pastdan chiqadi
+.center {
+  top: 50%;
+  left: 50%;
+  width: min(880px, 94vw);
+  max-height: 90vh;
+  border-radius: var(--radius-lg);
+  transform: translate(-50%, -50%);
+  animation: pop 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @media (max-width: 640px) {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 90vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: none;
+    animation: fromBottom 0.25s ease-out;
+  }
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -121,5 +144,12 @@
 @keyframes fromBottom {
   from {
     transform: translateY(100%);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
   }
 }

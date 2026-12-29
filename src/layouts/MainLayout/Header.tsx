@@ -1,11 +1,11 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { FiGrid, FiHeart, FiMenu, FiMoon, FiPhone, FiSearch, FiShoppingBag, FiSun, FiUser, FiX } from "react-icons/fi";
 import { Logo } from "@/components/Logo/Logo";
 import { useI18n } from "@/i18n/i18n";
-import { GENDERS, SEASONS } from "@/mock/data";
+import { ageOf, GENDERS, SEASONS, typeOf } from "@/mock/data";
 import { useShop } from "@/store/shop";
-import { catalogUrl } from "@/utils/catalog";
+import { catalogUrl, filterProducts } from "@/utils/catalog";
 import { SUPPORT_PHONE, SUPPORT_TEL } from "@/utils/site";
 import { useTheme } from "@/utils/theme";
 import { CatalogDrawer } from "./CatalogDrawer";
@@ -14,7 +14,7 @@ import { MegaMenu } from "./MegaMenu";
 import styles from "./Header.module.scss";
 
 export function Header() {
-  const { t, pick } = useI18n();
+  const { t, pick, price } = useI18n();
   const shop = useShop();
   const { theme, toggle } = useTheme();
   const themeLabel = theme === "dark" ? t("header.themeLight") : t("header.themeDark");
@@ -29,6 +29,32 @@ export function Header() {
   const drawerOpen = drawerKey === location.key;
 
   const [query, setQuery] = useState(params.get("q") ?? "");
+  // qidiruv takliflari: 2+ harfdan, eng ko'pi 6 ta; sahifa almashsa yopiladi
+  const [suggestKey, setSuggestKey] = useState<string | null>(null);
+  const [active, setActive] = useState(-1);
+  const listId = useId();
+  const q = query.trim();
+  const all = q.length >= 2 ? filterProducts({ q }) : [];
+  const suggestions = all.slice(0, 6);
+  const suggestOpen = suggestKey === location.key && suggestions.length > 0;
+  const closeSuggest = () => {
+    setSuggestKey(null);
+    setActive(-1);
+  };
+  const onSearchKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (!suggestOpen) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const n = suggestions.length;
+      setActive((i) => (e.key === "ArrowDown" ? (i + 1) % n : (i - 1 + n) % n));
+    } else if (e.key === "Escape") {
+      closeSuggest();
+    } else if (e.key === "Enter" && active >= 0) {
+      e.preventDefault();
+      closeSuggest();
+      navigate(`/p/${suggestions[active].slug}`);
+    }
+  };
 
   // pastga aylantirilganda header ixchamlashadi; gisterezis — chegarada "sakramasin"
   const [compact, setCompact] = useState(false);
@@ -41,7 +67,8 @@ export function Header() {
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
-    navigate(catalogUrl({ q: query.trim() || undefined }));
+    closeSuggest();
+    navigate(catalogUrl({ q: q || undefined }));
   };
 
   const firstName = shop.user?.fullName.split(" ")[0];
@@ -88,19 +115,67 @@ export function Header() {
             {t("header.catalog")}
           </button>
 
-          <form className={styles.search} onSubmit={onSearch} role="search">
-            <FiSearch className={styles.searchIcon} aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("header.search")}
-              aria-label={t("header.searchBtn")}
-            />
-            <button type="submit" className={styles.searchBtn}>
-              {t("header.searchBtn")}
-            </button>
-          </form>
+          <div
+            className={styles.searchWrap}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) closeSuggest();
+            }}
+          >
+            <form className={styles.search} onSubmit={onSearch} role="search">
+              <FiSearch className={styles.searchIcon} aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSuggestKey(location.key);
+                  setActive(-1);
+                }}
+                onFocus={() => setSuggestKey(location.key)}
+                onKeyDown={onSearchKey}
+                placeholder={t("header.search")}
+                aria-label={t("header.searchBtn")}
+                role="combobox"
+                aria-expanded={suggestOpen}
+                aria-controls={listId}
+                aria-autocomplete="list"
+                aria-activedescendant={suggestOpen && active >= 0 ? `${listId}-${active}` : undefined}
+                autoComplete="off"
+              />
+              <button type="submit" className={styles.searchBtn}>
+                {t("header.searchBtn")}
+              </button>
+            </form>
+            {suggestOpen && (
+              <ul className={styles.suggest} id={listId} role="listbox">
+                {suggestions.map((p, i) => (
+                  <li key={p.id} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
+                    <Link
+                      to={`/p/${p.slug}`}
+                      className={i === active ? styles.suggestOn : undefined}
+                      onClick={closeSuggest}
+                      onMouseEnter={() => setActive(i)}
+                    >
+                      <img src={p.images[0]?.replace("w=800", "w=120")} alt="" loading="lazy" />
+                      <span className={styles.suggestName}>
+                        <span>{pick(p.name)}</span>
+                        <small>
+                          {typeOf(p.type) ? `${pick(typeOf(p.type).name)} · ` : ""}
+                          {pick(ageOf(p.age).name)}
+                        </small>
+                      </span>
+                      <span className={`${styles.suggestPrice} ${p.price === 0 ? styles.suggestFree : ""}`}>{price(p.price)}</span>
+                    </Link>
+                  </li>
+                ))}
+                <li role="presentation">
+                  <Link to={catalogUrl({ q })} className={styles.suggestAll} onClick={closeSuggest} tabIndex={-1}>
+                    {t("header.allResults", { n: all.length })}
+                  </Link>
+                </li>
+              </ul>
+            )}
+          </div>
 
           <nav className={styles.icons}>
             <button

@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "@/layouts/MainLayout/MainLayout";
 import NotFoundPage, { ErrorPage } from "@/pages/NotFound/NotFoundPage";
-import { AuthPage, CartPage, CatalogPage, FavoritesPage, HelpPage, HomePage, ProductPage, ProfilePage } from "./pages";
+import { AuthPage, CartPage, CatalogPage, CollectionPage, FavoritesPage, HelpPage, HomePage, ProductPage, ProfilePage } from "./pages";
 
 
 export const router = createBrowserRouter([
@@ -19,6 +19,8 @@ export const router = createBrowserRouter([
           { path: "/login", element: <AuthPage key="login" mode="login" /> },
           { path: "/register", element: <AuthPage key="register" mode="register" /> },
           { path: "/profile", element: <ProfilePage /> },
+          { path: "/collections/:slug", element: <CollectionPage /> },
+          { path: "/collections", element: <CollectionPage /> },
           { path: "/help/:page", element: <HelpPage /> },
           { path: "/help", element: <HelpPage /> },
           { path: "*", element: <NotFoundPage /> },

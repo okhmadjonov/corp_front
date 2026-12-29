@@ -70,6 +70,9 @@ export function Footer() {
               <li>
                 <Link to={catalogUrl({ price: "free" })}>{t("header.freePatterns")}</Link>
               </li>
+              <li>
+                <Link to="/collections">{t("coll.all")}</Link>
+              </li>
             </ul>
           </div>
 
@@ -78,6 +81,8 @@ export function Footer() {
             <ul>
               <li><Link to="/#how">{t("footer.howToBuy")}</Link></li>
               <li><Link to="/help/print">{t("footer.howToPrint")}</Link></li>
+              <li><Link to="/help/measure">{t("footer.measure")}</Link></li>
+              <li><Link to="/help/fabric">{t("footer.fabric")}</Link></li>
               <li><Link to="/help/faq">{t("footer.faq")}</Link></li>
               <li><Link to="/help/offer">{t("footer.offer")}</Link></li>
               <li><Link to="/help/privacy">{t("footer.privacy")}</Link></li>

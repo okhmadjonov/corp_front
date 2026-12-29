@@ -1,0 +1,207 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 28px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.media {
+  position: relative;
+  align-self: start;
+  overflow: hidden;
+  background: var(--image-bg);
+  border-radius: var(--radius-lg);
+
+  @media (max-width: 640px) {
+    max-width: 300px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+// rasm burchagida kichik lekalo varag'i
+.sketch {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 38%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--paper-piece);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 45%);
+  transform: rotate(-3deg);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.badges {
+  display: flex;
+  gap: 4px;
+  min-height: 4px;
+}
+
+.badge {
+  padding: 4px 8px;
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #7b1e3a;
+  border-radius: 999px;
+}
+
+.free {
+  background: #15803d;
+}
+
+.meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.name {
+  margin: 6px 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.price {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.priceFree {
+  color: var(--success);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+
+  > span {
+    min-width: 80px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    min-width: 34px;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+  }
+}
+
+.desc {
+  display: -webkit-box;
+  margin: 6px 0 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.inCart {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+.fav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.favOn {
+  color: var(--accent);
+
+  svg {
+    fill: currentcolor;
+  }
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

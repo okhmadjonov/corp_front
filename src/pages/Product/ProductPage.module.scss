@@ -397,6 +397,128 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     font-variant-numeric: tabular-nums;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  li.sizeOn {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+// --- "O'lchamingizni toping" ---
+.finder {
+  margin: 12px 0 4px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: var(--radius);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      margin-left: auto;
+      font-size: 18px;
+      font-weight: 400;
+      content: "+";
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &[open] summary::after {
+    content: "−";
+  }
+}
+
+.finderBody {
+  padding: 0 14px 14px;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+}
+
+.finderRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 110px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.finderResult {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: var(--radius-sm);
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--text-2);
+  }
+
+  b {
+    font-size: 14px;
+    color: var(--text);
+  }
+}
+
+.finderOut {
+  color: var(--accent);
+  background: var(--accent-softer);
+}
+
+.finderNote {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+
+  a {
+    color: var(--accent);
   }
 }
 

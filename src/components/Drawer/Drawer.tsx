@@ -7,8 +7,8 @@ interface Props {
   open: boolean;
   onClose: () => void;
   title: string;
-  /** "left" — menyu, "right" — filtrlar, "bottom" — telefondagi oyna */
-  side?: "left" | "right" | "bottom";
+  /** "left" — menyu, "right" — filtrlar, "bottom" — telefondagi oyna, "center" — markazdagi oyna */
+  side?: "left" | "right" | "bottom" | "center";
   children: ReactNode;
   footer?: ReactNode;
 }

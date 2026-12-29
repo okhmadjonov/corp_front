@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sololearn.uz/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sololearn.uz/catalog</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sololearn.uz/catalog?gender=female</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sololearn.uz/catalog?gender=male</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sololearn.uz/catalog?gender=kids</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sololearn.uz/catalog?season=winter</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/catalog?season=spring</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/catalog?season=summer</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/catalog?season=autumn</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/catalog?price=free</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sololearn.uz/collections</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/collections/beginners</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/collections/summer-light</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/collections/winter-wardrobe</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/collections/school</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sololearn.uz/help/print</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sololearn.uz/help/measure</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sololearn.uz/help/fabric</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sololearn.uz/help/faq</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sololearn.uz/help/offer</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://sololearn.uz/help/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

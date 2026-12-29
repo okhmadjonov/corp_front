@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FiCheck, FiDownload, FiHeart, FiShoppingBag } from "react-icons/fi";
+import { FiCheck, FiDownload, FiEye, FiHeart, FiShoppingBag } from "react-icons/fi";
 import { PiRulerBold } from "react-icons/pi";
 import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
+import { QuickView } from "@/components/QuickView/QuickView";
 import { SmartImage } from "@/components/SmartImage/SmartImage";
 import { useI18n } from "@/i18n/i18n";
 import { ageOf, isNew, typeOf, type Product } from "@/mock/data";
@@ -16,6 +17,7 @@ export function ProductCard({ product: p, priority }: { product: Product; priori
   const actions = useProductActions();
   // sensor ekranlarda hover yo'q — chizmani tugma bilan ochamiz
   const [sketch, setSketch] = useState(false);
+  const [quick, setQuick] = useState(false);
   const favorite = shop.isFavorite(p.id);
   const owned = shop.isOwned(p.id);
   const inCart = shop.inCart(p.id);
@@ -55,6 +57,10 @@ export function ProductCard({ product: p, priority }: { product: Product; priori
         >
           <PiRulerBold aria-hidden="true" />
           <span>{t("card.sketch")}</span>
+        </button>
+        <button type="button" className={styles.quick} onClick={() => setQuick(true)}>
+          <FiEye aria-hidden="true" />
+          <span>{t("quick.open")}</span>
         </button>
       </div>
 
@@ -110,6 +116,7 @@ export function ProductCard({ product: p, priority }: { product: Product; priori
           )}
         </div>
       </div>
+      {quick && <QuickView product={p} open={quick} onClose={() => setQuick(false)} />}
     </article>
   );
 }

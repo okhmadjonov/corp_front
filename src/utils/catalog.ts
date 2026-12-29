@@ -23,13 +23,17 @@ export function catalogUrl(f: CatalogFilters = {}): string {
   return qs ? `/catalog?${qs}` : "/catalog";
 }
 
+/** "ko'ylak", "koʻylak", "koylak" — bir xil: tutuq belgilari va katta-kichik harf hisobga olinmaydi */
+const norm = (s: string) => s.toLowerCase().replace(/['‘’ʻʼ`´]/g, "");
+
 function matchesQuery(p: Product, q: string) {
-  const needle = q.trim().toLowerCase();
+  const needle = norm(q.trim());
   if (!needle) return true;
-  const hay = [p.name, typeOf(p.type).name, ageOf(p.age).name]
-    .flatMap((t) => Object.values(t))
-    .join(" ")
-    .toLowerCase();
+  const hay = norm(
+    [p.name, typeOf(p.type)?.name, ageOf(p.age)?.name]
+      .flatMap((t) => (t ? Object.values(t) : []))
+      .join(" "),
+  );
   return needle.split(/\s+/).every((w) => hay.includes(w));
 }
 
