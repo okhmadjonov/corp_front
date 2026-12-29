@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { FaInstagram, FaTelegramPlane } from "react-icons/fa";
-import { FiClock, FiPhone } from "react-icons/fi";
+import { FiArrowRight, FiClock, FiPhone } from "react-icons/fi";
 import { Logo } from "@/components/Logo/Logo";
+import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
 import { useI18n } from "@/i18n/i18n";
 import { GENDERS, SEASONS } from "@/mock/data";
 import { catalogUrl } from "@/utils/catalog";
-import { SUPPORT_PHONE, SUPPORT_TEL } from "@/utils/site";
+import { INSTAGRAM_URL, PAYMENTS_ON, SUPPORT_PHONE, SUPPORT_TEL, TELEGRAM_URL } from "@/utils/site";
 import styles from "./Footer.module.scss";
 
 export function Footer() {
@@ -14,19 +15,43 @@ export function Footer() {
 
   return (
     <footer className={styles.footer}>
+      {/* fondagi nozik lekalo chiziqlari */}
+      <div className={`${styles.deco} drawn`} aria-hidden="true">
+        <PatternSketch type="coat" variant="lines" />
+      </div>
       <div className={styles.container}>
+        {TELEGRAM_URL && (
+          <div className={styles.tg}>
+            <span className={styles.tgIcon}>
+              <FaTelegramPlane aria-hidden="true" />
+            </span>
+            <div>
+              <b>{t("footer.tgTitle")}</b>
+              <p>{t("footer.tgText")}</p>
+            </div>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className={styles.tgBtn}>
+              {t("footer.tgBtn")} <FiArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        )}
         <div className={styles.grid}>
           <div className={styles.about}>
             <Logo light />
             <p>{t("footer.about")}</p>
-            <div className={styles.social}>
-              <a href="#" aria-label="Telegram">
-                <FaTelegramPlane aria-hidden="true" />
-              </a>
-              <a href="#" aria-label="Instagram">
-                <FaInstagram aria-hidden="true" />
-              </a>
-            </div>
+            {(TELEGRAM_URL || INSTAGRAM_URL) && (
+              <div className={styles.social}>
+                {TELEGRAM_URL && (
+                  <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                    <FaTelegramPlane aria-hidden="true" />
+                  </a>
+                )}
+                {INSTAGRAM_URL && (
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <FaInstagram aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           <div>
@@ -52,10 +77,10 @@ export function Footer() {
             <h3>{t("footer.buyers")}</h3>
             <ul>
               <li><Link to="/#how">{t("footer.howToBuy")}</Link></li>
-              <li><Link to="/#how">{t("footer.howToPrint")}</Link></li>
-              <li><a href="#">{t("footer.faq")}</a></li>
-              <li><a href="#">{t("footer.offer")}</a></li>
-              <li><a href="#">{t("footer.privacy")}</a></li>
+              <li><Link to="/help/print">{t("footer.howToPrint")}</Link></li>
+              <li><Link to="/help/faq">{t("footer.faq")}</Link></li>
+              <li><Link to="/help/offer">{t("footer.offer")}</Link></li>
+              <li><Link to="/help/privacy">{t("footer.privacy")}</Link></li>
             </ul>
           </div>
 
@@ -67,10 +92,12 @@ export function Footer() {
             <p className={styles.hours}>
               <FiClock aria-hidden="true" /> {t("footer.workHours")}
             </p>
-            <div className={styles.pay}>
-              <span>Payme</span>
-              <span>Click</span>
-            </div>
+            {PAYMENTS_ON && (
+              <div className={styles.pay}>
+                <span>Payme</span>
+                <span>Click</span>
+              </div>
+            )}
           </div>
         </div>
 

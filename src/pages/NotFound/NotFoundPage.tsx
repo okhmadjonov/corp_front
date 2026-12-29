@@ -1,8 +1,11 @@
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
-import { FiAlertTriangle, FiCompass } from "react-icons/fi";
+import { FiAlertTriangle } from "react-icons/fi";
 import { ButtonLink } from "@/components/Button/Button";
+import { Doodle } from "@/components/Doodle/Doodle";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
+import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { useI18n } from "@/i18n/i18n";
+import { recommend } from "@/utils/catalog";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "../Cart/CartPage.module.scss";
 
@@ -12,10 +15,16 @@ export default function NotFoundPage() {
   return (
     <div className={styles.page}>
       <EmptyState
-        icon={<FiCompass />}
-        title={`404 · ${t("notFound.title")}`}
+        art={<Doodle kind="lost" />}
+        title={t("notFound.title")}
         text={t("notFound.text")}
         action={<ButtonLink to="/">{t("common.home")}</ButtonLink>}
+      />
+      <ProductRail
+        eyebrow={t("common.picks")}
+        title={t("common.popularPatterns")}
+        products={recommend()}
+        moreTo="/catalog?sort=popular"
       />
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { FiGrid, FiHeart, FiMenu, FiMoon, FiPhone, FiSearch, FiShoppingBag, FiSun, FiUser, FiX } from "react-icons/fi";
 import { Logo } from "@/components/Logo/Logo";
@@ -30,6 +30,15 @@ export function Header() {
 
   const [query, setQuery] = useState(params.get("q") ?? "");
 
+  // pastga aylantirilganda header ixchamlashadi; gisterezis — chegarada "sakramasin"
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setCompact((c) => (c ? window.scrollY > 60 : window.scrollY > 220));
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
     navigate(catalogUrl({ q: query.trim() || undefined }));
@@ -38,7 +47,7 @@ export function Header() {
   const firstName = shop.user?.fullName.split(" ")[0];
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${compact ? styles.compact : ""}`}>
       <div className={styles.topbar}>
         <div className={styles.container}>
           <nav className={styles.topLinks}>

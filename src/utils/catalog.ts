@@ -58,3 +58,9 @@ export function sortProducts(list: Product[], sort: SortKey): Product[] {
       return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 }
+
+/** Tavsiyalar (bo'sh holatlar, savatcha): eng ko'p ko'rilganlar, berilganlardan tashqari */
+export function recommend(exclude: string[] = [], n = 10): Product[] {
+  const skip = new Set(exclude);
+  return sortProducts(PRODUCTS.filter((p) => !skip.has(p.id)), "popular").slice(0, n);
+}

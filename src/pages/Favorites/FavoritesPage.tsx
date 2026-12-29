@@ -1,11 +1,13 @@
-import { FiHeart } from "react-icons/fi";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { ButtonLink } from "@/components/Button/Button";
+import { Doodle } from "@/components/Doodle/Doodle";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
+import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { useI18n } from "@/i18n/i18n";
 import { findProduct, type Product } from "@/mock/data";
 import { useShop } from "@/store/shop";
+import { recommend } from "@/utils/catalog";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "../Cart/CartPage.module.scss";
 import grid from "../Catalog/Catalog.module.scss";
@@ -24,7 +26,7 @@ export default function FavoritesPage() {
       </h1>
       {items.length === 0 ? (
         <EmptyState
-          icon={<FiHeart />}
+          art={<Doodle kind="heart" />}
           title={t("favorites.empty.title")}
           text={t("favorites.empty.text")}
           action={<ButtonLink to="/catalog">{t("cart.toCatalog")}</ButtonLink>}
@@ -36,6 +38,12 @@ export default function FavoritesPage() {
           ))}
         </div>
       )}
+      <ProductRail
+        eyebrow={t("common.picks")}
+        title={t("common.popularPatterns")}
+        products={recommend(shop.favorites)}
+        moreTo="/catalog?sort=popular"
+      />
     </div>
   );
 }

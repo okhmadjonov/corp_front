@@ -1,9 +1,94 @@
 @use "@/styles/variables" as *;
 
 .footer {
+  position: relative;
   margin-top: 24px;
+  overflow: hidden;
   color: rgb(255 255 255 / 72%);
-  background: #2a0d17;
+  background: radial-gradient(90% 120% at 100% 0%, #43111f 0%, #2a0d17 55%, #1f0910 100%);
+}
+
+.deco {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 360px;
+  aspect-ratio: 3 / 4;
+  opacity: 0.08;
+  transform: rotate(8deg);
+  pointer-events: none;
+
+  @include mobile-down {
+    width: 240px;
+  }
+}
+
+.container {
+  position: relative;
+}
+
+// --- Telegram kanal bloki ---
+.tg {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 28px;
+  margin-top: 48px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: var(--radius-xl);
+
+  b {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  > div {
+    flex: 1;
+  }
+
+  @include tablet-down {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.tgIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+  color: #fff;
+  background: #229ed9;
+  border-radius: 50%;
+}
+
+.tgBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  font-weight: 600;
+  color: #2a0d17;
+  text-decoration: none;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 999px;
+  transition: gap 0.2s;
+
+  &:hover {
+    gap: 12px;
+  }
 }
 
 .container {

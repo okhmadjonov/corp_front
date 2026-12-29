@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { FiSearch, FiSliders, FiX } from "react-icons/fi";
+import { FiSliders, FiX } from "react-icons/fi";
 import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button } from "@/components/Button/Button";
 import { Drawer } from "@/components/Drawer/Drawer";
+import { Doodle } from "@/components/Doodle/Doodle";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
+import { ProductRail } from "@/components/ProductRail/ProductRail";
+import { SeasonIcon } from "@/components/SeasonIcon/SeasonIcon";
 import { useI18n } from "@/i18n/i18n";
-import { AGE_CATEGORIES, CLOTHING_TYPES, GENDERS, SEASONS, type GenderSlug, type SeasonSlug } from "@/mock/data";
-import { filterProducts, sortProducts, SORTS, type CatalogFilters, type SortKey } from "@/utils/catalog";
+import { AGE_CATEGORIES, CLOTHING_TYPES, GENDERS, HERO_IMAGES, SEASONS, type GenderSlug, type SeasonSlug } from "@/mock/data";
+import { filterProducts, recommend, sortProducts, SORTS, type CatalogFilters, type SortKey } from "@/utils/catalog";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import { Filters } from "./Filters";
 import styles from "./Catalog.module.scss";
@@ -52,11 +55,23 @@ export default function CatalogPage() {
   const reset = () => setParams(params.get("sort") ? { sort: params.get("sort")! } : {});
 
   const gender = GENDERS.find((g) => g.slug === filters.gender);
+  const seasonSel = SEASONS.find((s) => s.slug === filters.season);
   const title = filters.q
     ? t("catalog.searchFor", { q: filters.q })
     : gender
       ? pick(gender.name)
       : t("catalog.title");
+
+  // Jins / fasl / tekin tanlanganda — rasmli sarlavha-banner
+  const banner = filters.q
+    ? null
+    : gender
+      ? { image: gender.image, title: seasonSel ? `${pick(gender.name)} · ${pick(seasonSel.name)}` : pick(gender.name), season: seasonSel?.slug }
+      : seasonSel
+        ? { image: seasonSel.image, title: pick(seasonSel.name), season: seasonSel.slug }
+        : filters.price === "free"
+          ? { image: HERO_IMAGES.flatlay, title: t("header.freePatterns"), season: undefined }
+          : null;
   useDocumentTitle(title);
 
   // tanlangan filtrlar "chip" ko'rinishida
@@ -77,11 +92,26 @@ export default function CatalogPage() {
         items={[{ label: t("common.home"), to: "/" }, ...(gender || filters.q ? [{ label: t("catalog.title"), to: "/catalog" }] : []), { label: title }]}
       />
 
-      <header className={styles.head}>
-        <div>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.count}>{t("catalog.results", { n: results.length })}</p>
-        </div>
+      {banner && (
+        <section className={styles.banner}>
+          <div className={styles.bannerText}>
+            <p className={styles.bannerEyebrow}>
+              {banner.season && <SeasonIcon season={banner.season} />} {t("catalog.title")}
+            </p>
+            <h1>{banner.title}</h1>
+            <p>{t("catalog.results", { n: results.length })}</p>
+          </div>
+          <img src={banner.image.replace(/w=\d+/, "w=900")} alt="" />
+        </section>
+      )}
+
+      <header className={`${styles.head} ${banner ? styles.headSlim : ""}`}>
+        {!banner && (
+          <div>
+            <h1 className={styles.title}>{title}</h1>
+            <p className={styles.count}>{t("catalog.results", { n: results.length })}</p>
+          </div>
+        )}
         <div className={styles.headTools}>
           <Button
             variant="secondary"
@@ -131,7 +161,7 @@ export default function CatalogPage() {
 
           {visible.length === 0 ? (
             <EmptyState
-              icon={<FiSearch />}
+              art={<Doodle kind="search" />}
               title={t("catalog.empty.title")}
               text={t("catalog.empty.text")}
               action={
@@ -159,6 +189,10 @@ export default function CatalogPage() {
           />
         </div>
       </div>
+
+      {visible.length === 0 && (
+        <ProductRail title={t("common.popularPatterns")} eyebrow={t("common.picks")} products={recommend()} moreTo="/catalog?sort=popular" />
+      )}
 
       <Drawer
         open={drawerOpen}

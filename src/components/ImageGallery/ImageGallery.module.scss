@@ -52,3 +52,51 @@
   border-radius: var(--radius-lg);
   background: var(--image-bg);
 }
+
+// --- lekalo chizmasi slaydi ---
+.thumbExtra {
+  position: relative;
+  opacity: 1;
+}
+
+.extraThumb {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: var(--paper);
+}
+
+.extraLabel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2px 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #7b1e3a;
+}
+
+.extraMain {
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+}
+
+
+// --- zoom: faqat sichqonchali qurilmalarda ---
+@media (hover: hover) {
+  .main {
+    cursor: zoom-in;
+  }
+
+  .main img {
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .zooming img {
+    transform: scale(1.9);
+    transform-origin: var(--zx, 50%) var(--zy, 50%);
+  }
+}

@@ -156,9 +156,11 @@ interface Props {
   /** sarlavha qatori uchun: masalan "Ko'ylak · 42–56" */
   caption?: string;
   className?: string;
+  /** "meet" — butun varaq sig'adi (galereya), "slice" — konteynerni to'ldiradi */
+  fit?: "slice" | "meet";
 }
 
-export function PatternSketch({ type, variant = "paper", caption, className }: Props) {
+export function PatternSketch({ type, variant = "paper", caption, className, fit = "slice" }: Props) {
   const { lang } = useI18n();
   const uid = useId().replace(/:/g, "");
   const li = lang === "ru" ? 1 : lang === "en" ? 2 : 0;
@@ -171,7 +173,7 @@ export function PatternSketch({ type, variant = "paper", caption, className }: P
       viewBox="0 0 300 400"
       className={`${styles.svg} ${paper ? styles.paper : styles.lines} ${className ?? ""}`}
       aria-hidden="true"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={`xMidYMid ${fit}`}
     >
       <defs>
         <pattern id={`g${uid}`} width="20" height="20" patternUnits="userSpaceOnUse">

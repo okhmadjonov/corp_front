@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { FiInfo } from "react-icons/fi";
 import { isDemo, isForcedDemo } from "@/api/mode";
+import { FullPageLoader } from "@/components/FullPageLoader/FullPageLoader";
 import { ToastProvider } from "@/components/Toast/ToastProvider";
 import { useI18n } from "@/i18n/i18n";
 import { useReveal } from "@/utils/useReveal";
@@ -20,10 +21,21 @@ export default function MainLayout() {
   useReveal();
 
   // yangi sahifa tepadan ochiladi; /#how kabi havola o'sha bo'limga olib boradi
+  // sahifa kodi alohida yuklanadi — bo'lim hali chizilmagan bo'lsa, biroz kutib qayta urinamiz
   useEffect(() => {
-    const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-    else window.scrollTo(0, 0);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    let tries = 0;
+    let timer = 0;
+    const go = () => {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      else if (++tries < 20) timer = window.setTimeout(go, 100);
+    };
+    go();
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return (
@@ -53,7 +65,9 @@ export default function MainLayout() {
         )}
         <Header />
         <main className={styles.main}>
-          <Outlet />
+          <Suspense fallback={<FullPageLoader />}>
+            <Outlet />
+          </Suspense>
         </main>
         <Footer />
         <BottomNav />

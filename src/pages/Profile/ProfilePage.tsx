@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { FiDownload, FiLogOut, FiPackage, FiSettings, FiShoppingBag } from "react-icons/fi";
+import { FiDownload, FiLogOut, FiPackage, FiSettings } from "react-icons/fi";
 import { Button, ButtonLink } from "@/components/Button/Button";
+import { Doodle } from "@/components/Doodle/Doodle";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { SmartImage } from "@/components/SmartImage/SmartImage";
 import { useToast } from "@/components/Toast/toast";
@@ -99,7 +100,7 @@ export default function ProfilePage() {
           {tab === "purchases" &&
             (shop.purchases.length === 0 ? (
               <EmptyState
-                icon={<FiDownload />}
+                art={<Doodle kind="done" />}
                 title={t("profile.noPurchases")}
                 action={<ButtonLink to="/catalog">{t("cart.toCatalog")}</ButtonLink>}
               />
@@ -151,7 +152,7 @@ export default function ProfilePage() {
           {tab === "orders" &&
             (shop.orders.length === 0 ? (
               <EmptyState
-                icon={<FiShoppingBag />}
+                art={<Doodle kind="cart" />}
                 title={t("profile.noOrders")}
                 action={<ButtonLink to="/catalog">{t("cart.toCatalog")}</ButtonLink>}
               />

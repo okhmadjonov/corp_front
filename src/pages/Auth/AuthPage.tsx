@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import { FiInfo } from "react-icons/fi";
+import { FiCheck, FiInfo } from "react-icons/fi";
 import { ApiError } from "@/api/errors";
 import { isDemo } from "@/api/mode";
 import { Button } from "@/components/Button/Button";
 import { LogoMark } from "@/components/Logo/Logo";
+import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
 import { PasswordInput } from "@/components/PasswordInput/PasswordInput";
 import { useToast } from "@/components/Toast/toast";
 import { useI18n } from "@/i18n/i18n";
-import { HERO_IMAGES } from "@/mock/data";
 import { useShop } from "@/store/shop";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import { PhoneInput } from "./PhoneInput";
@@ -127,11 +127,20 @@ export default function AuthPage({ mode }: { mode: "login" | "register" }) {
             </p>
           )}
         </div>
-        <div className={styles.imageSide}>
-          <img src={HERO_IMAGES.flatlay} alt="" />
+        <div className={`${styles.imageSide} drawn`}>
+          <div className={styles.panelSketch} aria-hidden="true">
+            <PatternSketch type={isRegister ? "dress" : "coat"} variant="lines" />
+          </div>
           <div className={styles.imageText}>
-            <b>D&amp;S</b>
-            <span>{t("brand.tagline")}</span>
+            <p className={styles.panelBrand}>D&amp;S · {t("brand.tagline")}</p>
+            <b>{t("auth.panelTitle")}</b>
+            <ul>
+              {([1, 2, 3] as const).map((n) => (
+                <li key={n}>
+                  <FiCheck aria-hidden="true" /> {t(`auth.benefit${n}`)}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

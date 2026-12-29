@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { FiCheck, FiDownload, FiEye, FiFileText, FiHeart, FiImage, FiLock, FiShare2, FiShoppingBag } from "react-icons/fi";
@@ -6,6 +7,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button, ButtonLink } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { ImageGallery } from "@/components/ImageGallery/ImageGallery";
+import { SmartImage } from "@/components/SmartImage/SmartImage";
 import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
 import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { SeasonIcon } from "@/components/SeasonIcon/SeasonIcon";
@@ -19,6 +21,17 @@ import { useProductActions } from "@/store/useProductActions";
 import { catalogUrl } from "@/utils/catalog";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import styles from "./ProductPage.module.scss";
+
+/** "42–56" → [42, 44, …, 56]; bolalar bo'yi "104–146" → 6 sm qadam. Tushunarsiz bo'lsa — bo'sh */
+function sizeSteps(range: string): number[] {
+  const m = range.match(/(\d+)\s*[–-]\s*(\d+)/);
+  if (!m) return [];
+  const a = Number(m[1]);
+  const b = Number(m[2]);
+  const step = b > 66 ? 6 : 2;
+  if (b <= a || (b - a) % step !== 0 || (b - a) / step > 12) return [];
+  return Array.from({ length: (b - a) / step + 1 }, (_, i) => a + i * step);
+}
 
 export default function ProductPage() {
   const { slug = "" } = useParams();
@@ -35,6 +48,17 @@ export default function ProductPage() {
     staleTime: 60_000,
   });
   const p = base && detail.data ? { ...base, ...detail.data } : base;
+
+  // narx bloki ekrandan chiqsa — pastda ixcham "sotib olish" paneli
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [barOn, setBarOn] = useState(false);
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setBarOn(!e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [p?.id]);
   useDocumentTitle(p ? pick(p.name) : t("product.notFound"));
 
   if (!p) {
@@ -59,6 +83,7 @@ export default function ProductPage() {
   const inCart = shop.inCart(p.id);
   const favorite = shop.isFavorite(p.id);
   const totalPages = p.files.reduce((n, f) => n + f.pages, 0);
+  const sizes = sizeSteps(p.sizeRange);
 
   const similar = PRODUCTS.filter((x) => x.id !== p.id && (x.type === p.type || x.age === p.age)).slice(0, 10);
 
@@ -84,7 +109,12 @@ export default function ProductPage() {
 
       <div className={styles.top}>
         <div className={styles.galleryCol}>
-          <ImageGallery images={p.images} alt={pick(p.name)} />
+          <ImageGallery
+            images={p.images}
+            alt={pick(p.name)}
+            extra={{ node: <PatternSketch type={p.type} caption={p.sizeRange} fit="meet" />, label: t("card.sketch") }}
+          />
+          <p className={styles.galleryNote}>{t("product.sketchNote")}</p>
         </div>
 
         <div className={styles.info}>
@@ -98,10 +128,21 @@ export default function ProductPage() {
 
           <h1 className={styles.name}>{pick(p.name)}</h1>
           <p className={styles.sub}>
-            {pick(gender.name)} · {pick(age.name)} · {t("card.sizes", { sizes: p.sizeRange })}
+            {pick(gender.name)} · {pick(age.name)}
+            {sizes.length === 0 && <> · {t("card.sizes", { sizes: p.sizeRange })}</>}
           </p>
+          {sizes.length > 0 && (
+            <div className={styles.sizes}>
+              <span>{t("product.sizes")}</span>
+              <ul>
+                {sizes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-          <div className={styles.buyBox}>
+          <div className={styles.buyBox} ref={buyRef}>
             <p className={`${styles.price} ${free ? styles.priceFree : ""}`}>{price(p.price)}</p>
 
             <div className={styles.buttons}>
@@ -191,14 +232,6 @@ export default function ProductPage() {
         <section>
           <h2 className={styles.h2}>{t("product.details")}</h2>
           <p className={styles.description}>{pick(p.description)}</p>
-
-          <h2 className={styles.h2}>{t("product.sketchTitle")}</h2>
-          <figure className={styles.sketch}>
-            <div className={styles.sketchPaper}>
-              <PatternSketch type={p.type} caption={p.sizeRange} />
-            </div>
-            <figcaption>{t("product.sketchNote")}</figcaption>
-          </figure>
         </section>
 
         <section>
@@ -233,6 +266,35 @@ export default function ProductPage() {
       </div>
 
       <ProductRail title={t("product.similar")} products={similar} />
+
+      <div className={`${styles.stickyBar} ${barOn ? styles.stickyOn : ""}`} aria-hidden={!barOn}>
+        <div className={styles.stickyInner}>
+          <span className={styles.stickyThumb}>
+            <SmartImage src={p.images[0]?.replace("w=800", "w=120")} alt="" ratio="1 / 1" />
+          </span>
+          <span className={styles.stickyName}>
+            <b>{pick(p.name)}</b>
+            <span className={free ? styles.priceFree : undefined}>{price(p.price)}</span>
+          </span>
+          {owned ? (
+            <Button icon={<FiDownload />} onClick={() => actions.download(p)}>
+              {t("product.download")}
+            </Button>
+          ) : free ? (
+            <Button icon={<FiDownload />} onClick={() => actions.getFree(p)}>
+              {t("product.getFree")}
+            </Button>
+          ) : inCart ? (
+            <ButtonLink to="/cart" variant="secondary" icon={<FiCheck />}>
+              {t("product.inCart")}
+            </ButtonLink>
+          ) : (
+            <Button icon={<FiShoppingBag />} onClick={() => actions.addToCart(p)}>
+              {t("product.buy")}
+            </Button>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -263,43 +263,6 @@
   }
 }
 
-.sketch {
-  display: flex;
-  gap: 20px;
-  align-items: flex-end;
-  margin: 0;
-
-  figcaption {
-    max-width: 240px;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  @include mobile-down {
-    flex-direction: column;
-    align-items: stretch;
-
-    figcaption {
-      max-width: none;
-    }
-  }
-}
-
-.sketchPaper {
-  flex-shrink: 0;
-  width: 260px;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-
-  @include mobile-down {
-    width: 100%;
-    max-width: 320px;
-  }
-}
-
 .description {
   font-size: 15px;
   line-height: 1.7;
@@ -393,4 +356,130 @@
   margin-top: 12px;
   font-size: 13px;
   color: var(--muted);
+}
+
+.galleryNote {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+// --- o'lchamlar belgilari ---
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 14px 0 4px;
+
+  > span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  li {
+    min-width: 40px;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// --- pastki "sotib olish" paneli ---
+.page {
+  padding-bottom: 96px;
+}
+
+.stickyBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  visibility: hidden;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -12px 32px -20px rgb(0 0 0 / 35%);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s;
+  backdrop-filter: blur(12px);
+
+  @include tablet-down {
+    bottom: calc(#{$bottom-nav-height} + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.stickyOn {
+  visibility: visible;
+  transform: none;
+}
+
+.stickyInner {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 72px;
+
+  @include mobile-down {
+    gap: 10px;
+    height: 64px;
+  }
+}
+
+.stickyThumb {
+  flex-shrink: 0;
+  width: 48px;
+  overflow: hidden;
+  border-radius: 10px;
+
+  @include mobile-down {
+    width: 40px;
+  }
+}
+
+.stickyName {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  b {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  span {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  @include mobile-down {
+    b {
+      font-size: 13px;
+    }
+
+    span {
+      font-size: 14px;
+    }
+  }
 }
