@@ -20,7 +20,7 @@ import { useShop } from "@/store/shop";
 import { useProductActions } from "@/store/useProductActions";
 import { catalogUrl } from "@/utils/catalog";
 import { rememberViewed, useRecentlyViewed } from "@/utils/recent";
-import { fitBy, sizeSteps, suggestSize } from "@/utils/sizes";
+import { canSuggest, fitBy, sizeSteps, suggestSize } from "@/utils/sizes";
 import { useDocumentTitle } from "@/utils/useDocumentTitle";
 import { SizeFinder } from "./SizeFinder";
 import styles from "./ProductPage.module.scss";
@@ -148,13 +148,15 @@ export default function ProductPage() {
             </div>
           )}
 
-          <SizeFinder
-            by={by}
-            value={measureValue}
-            onChange={(value) => setMeasure({ slug, value })}
-            result={fit}
-            range={p.sizeRange}
-          />
+          {canSuggest(p) && (
+            <SizeFinder
+              by={by}
+              value={measureValue}
+              onChange={(value) => setMeasure({ slug, value })}
+              result={fit}
+              range={p.sizeRange}
+            />
+          )}
 
           <div className={styles.buyBox} ref={buyRef}>
             <p className={`${styles.price} ${free ? styles.priceFree : ""}`}>{price(p.price)}</p>

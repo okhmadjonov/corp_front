@@ -13,6 +13,12 @@ export function sizeSteps(range: string): number[] {
 
 export type FitBy = "bust" | "height";
 
+/** Kalkulyator faqat "42–56" / "104–146" kabi raqamli oraliqda ishlaydi ("S–XL", bo'sh — yo'q) */
+export function canSuggest(p: Product): boolean {
+  const m = p.sizeRange.match(/(\d+)\s*[–-]\s*(\d+)/);
+  return m !== null && Number(m[2]) > Number(m[1]);
+}
+
 /** Bolalar lekalolari bo'y bo'yicha, kattalarniki — ko'krak aylanasi bo'yicha */
 export function fitBy(p: Product): FitBy {
   return genderOf(p) === "kids" ? "height" : "bust";
