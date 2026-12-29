@@ -3,27 +3,106 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: var(--bg);
-  border-radius: var(--radius);
-  transition: box-shadow 0.2s, transform 0.2s;
-
-  &:hover {
-    box-shadow: var(--shadow);
-
-    .media img {
-      transform: scale(1.04);
-    }
-  }
 }
 
 .media {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
   background: var(--image-bg);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.3s, transform 0.3s;
 
   img {
-    transition: transform 0.4s ease, opacity 0.3s;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s;
+  }
+
+  .card:hover & {
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+
+    img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.mediaLink {
+  display: block;
+}
+
+// --- lekalo chizmasi: rasm ustida, hover/tugma bilan ochiladi ---
+.sketch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.35s ease, clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .media:hover .sketch {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0.15s;
+  }
+}
+
+.mediaSketch .sketch {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+// chizma ochiq — yorliqlar uning sarlavhasini yopmasin
+.badges {
+  transition: opacity 0.25s;
+}
+
+.mediaSketch .badges {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .media:hover .badges {
+    opacity: 0;
+  }
+}
+
+.sketchToggle {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: rgb(255 255 255 / 86%);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: #fff;
+    background: #7b1e3a;
+
+    svg {
+      color: #fff;
+    }
   }
 }
 
@@ -32,25 +111,27 @@
   top: 10px;
   left: 10px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(100% - 64px);
   pointer-events: none;
 }
 
 .badge {
-  padding: 4px 9px;
-  font-size: 11px;
+  padding: 4px 8px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-accent);
-  background: var(--accent);
-  border-radius: 6px;
+  color: #fff;
+  background: #7b1e3a;
+  border-radius: 999px;
 }
 
 .free {
-  background: var(--success);
+  color: #fff;
+  background: #15803d;
 }
 
 .fav {
@@ -66,22 +147,22 @@
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
   transition: color 0.15s, transform 0.15s;
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
   }
 
   &:hover {
-    color: var(--accent);
+    color: #7b1e3a;
     transform: scale(1.08);
   }
 }
 
 .favOn {
-  color: var(--accent);
+  color: #7b1e3a;
 
   svg {
     fill: currentColor;
@@ -93,23 +174,25 @@
   flex: 1;
   flex-direction: column;
   gap: 4px;
-  padding: 12px 6px 8px;
+  padding: 14px 4px 4px;
 }
 
-.price {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.priceFree {
-  color: var(--success);
+.meta {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .name {
   display: -webkit-box;
   overflow: hidden;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.35;
   color: var(--text);
   text-decoration: none;
@@ -121,62 +204,83 @@
   }
 }
 
-.meta {
-  overflow: hidden;
-  font-size: 12px;
-  color: var(--muted);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
-.actions {
-  margin-top: auto;
-  padding-top: 10px;
+.price {
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  @media (max-width: 600px) {
+    font-size: 14px;
+  }
+}
+
+.priceFree {
+  color: var(--success);
 }
 
 .cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: 100%;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
   height: 40px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--on-accent);
+
+  @media (max-width: 600px) {
+    width: 36px;
+    height: 36px;
+  }
+
+  color: var(--accent);
   text-decoration: none;
-  background: var(--accent);
-  border: 0;
-  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
-
-  &:hover {
-    background: var(--accent-hover);
-  }
-}
-
-.ctaSoft {
-  color: var(--accent);
-  background: var(--accent-soft);
 
   &:hover {
     color: var(--on-accent);
     background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.06);
   }
 }
 
-.ctaOwned {
+.ctaFree {
   color: var(--success);
-  background: var(--success-soft);
 
   &:hover {
     color: #fff;
     background: var(--success);
+    border-color: var(--success);
   }
+}
+
+.ctaIn {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ctaOwned {
+  color: #fff;
+  background: var(--success);
+  border-color: var(--success);
 }

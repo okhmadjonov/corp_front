@@ -1,26 +1,26 @@
 @use "@/styles/variables" as *;
 
 .rail {
-  margin-top: 48px;
+  margin-top: 80px;
 
   @include mobile-down {
-    margin-top: 36px;
+    margin-top: 52px;
   }
 }
 
 .head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .title {
-  font-size: 26px;
+  font-size: 34px;
 
   @include mobile-down {
-    font-size: 20px;
+    font-size: 26px;
   }
 }
 
@@ -69,20 +69,23 @@
 
 .track {
   display: grid;
-  grid-auto-columns: calc((100% - 4 * 16px) / 5);
+  grid-auto-columns: calc((100% - 3 * 24px) / 4);
   grid-auto-flow: column;
-  gap: 16px;
+  gap: 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-bottom: 4px;
+  // kartaning hover ko'tarilishi va soyasi kesilmasin
+  padding: 8px 0 20px;
+  margin: -8px 0 -20px;
 
   &::-webkit-scrollbar {
     display: none;
   }
 
   @include desktop-down {
-    grid-auto-columns: calc((100% - 3 * 16px) / 4);
+    grid-auto-columns: calc((100% - 2 * 16px) / 3);
+    gap: 16px;
   }
 
   @include tablet-down {

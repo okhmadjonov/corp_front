@@ -6,7 +6,7 @@
   padding-top: 20px;
 }
 
-// --- hero + yon kartalar ---
+// ===================== hero + yon kartalar =====================
 .top {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -19,16 +19,17 @@
 
 .hero {
   position: relative;
-  height: 420px;
+  height: 480px;
   overflow: hidden;
+  isolation: isolate;
   border-radius: var(--radius-xl);
 
   @include tablet-down {
-    height: 360px;
+    height: 400px;
   }
 
   @include mobile-down {
-    height: 400px;
+    height: 440px;
     border-radius: var(--radius-lg);
   }
 }
@@ -40,7 +41,21 @@
   align-items: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.6s ease, visibility 0.6s;
+  transition: opacity 0.8s ease, visibility 0.8s;
+
+  // nozik "qog'oz" to'ri
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    background-image:
+      linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 70%);
+    pointer-events: none;
+  }
 }
 
 .slideActive {
@@ -48,126 +63,69 @@
   visibility: visible;
 
   .slideText > * {
-    animation: rise 0.6s ease both;
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .slideText > :nth-child(2) {
-    animation-delay: 0.08s;
+  @for $i from 2 through 4 {
+    .slideText > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.09}s;
+    }
   }
 
-  .slideText > :nth-child(3) {
-    animation-delay: 0.16s;
+  .slideImg {
+    animation: kenburns 9s ease-out both;
   }
 }
 
 .tone1 {
-  background: linear-gradient(110deg, #5c1229 0%, #7b1e3a 55%, #9b3354 100%);
+  background: radial-gradient(120% 140% at 0% 0%, #8c2747 0%, #6a1932 45%, #3d0c1c 100%);
 }
 
 .tone2 {
-  background: linear-gradient(110deg, #3d0c1c 0%, #6a1932 60%, #8c2c4b 100%);
+  background: radial-gradient(120% 140% at 0% 0%, #7b1e3a 0%, #521226 50%, #2a0d17 100%);
 }
 
 .tone3 {
-  background: linear-gradient(110deg, #2a0d17 0%, #521226 55%, #7b1e3a 100%);
-}
-
-.slideText {
-  position: relative;
-  z-index: 2;
-  max-width: 470px;
-  padding: 0 56px;
-  color: #fff;
-
-  h1 {
-    font-size: 44px;
-    line-height: 1.1;
-    color: #fff;
-  }
-
-  p {
-    margin: 16px 0 28px;
-    font-size: 16px;
-    line-height: 1.55;
-    color: rgb(255 255 255 / 82%);
-  }
-
-  @include tablet-down {
-    padding: 0 32px;
-
-    h1 {
-      font-size: 32px;
-    }
-  }
-
-  @include mobile-down {
-    align-self: flex-end;
-    padding: 0 20px 56px;
-
-    h1 {
-      font-size: 28px;
-    }
-
-    p {
-      margin: 10px 0 18px;
-      font-size: 14px;
-    }
-  }
-}
-
-.slideCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 24px;
-  font-weight: 600;
-  color: #7b1e3a;
-  text-decoration: none;
-  background: #fff;
-  border-radius: var(--radius);
-  transition: transform 0.15s, box-shadow 0.15s;
-
-  &:hover {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
-    transform: translateY(-1px);
-  }
+  background: radial-gradient(120% 140% at 0% 0%, #6a1932 0%, #3d0c1c 55%, #1c0810 100%);
 }
 
 .slideImg {
   position: absolute;
   top: 0;
   right: 0;
-  width: 55%;
+  width: 58%;
   height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
 
   @include mobile-down {
     width: 100%;
-    opacity: 0.35;
-    mask-image: none;
+    opacity: 0.3;
+    mask-image: linear-gradient(180deg, #000 30%, transparent 95%);
   }
 }
 
-.heroArrow {
+// chiziladigan lekalo — matn va rasm orasida
+.slideSketch {
   position: absolute;
   top: 50%;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  color: #fff;
-  background: rgb(255 255 255 / 18%);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  transform: translateY(-50%);
-  backdrop-filter: blur(4px);
+  left: 47%;
+  z-index: 2;
+  width: 250px;
+  aspect-ratio: 3 / 4;
+  padding: 18px;
+  // och rasm ustida ham ko'rinsin: shisha "kalka" varag'i
+  background: rgb(46 9 21 / 66%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 55%);
+  transform: translateY(-50%) rotate(-4deg);
+  backdrop-filter: blur(10px) saturate(1.1);
+  pointer-events: none;
 
-  &:hover {
-    background: rgb(255 255 255 / 32%);
+  @include desktop-down {
+    left: auto;
+    right: 6%;
   }
 
   @include mobile-down {
@@ -175,36 +133,156 @@
   }
 }
 
-.prev {
-  left: 12px;
+.slideText {
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+  padding: 0 56px;
+  color: #fff;
+
+  h1,
+  .slideTitle {
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    color: #fff;
+  }
+
+  em {
+    font-style: italic;
+    font-weight: 500;
+    color: #f4c9d6;
+  }
+
+  > p:not(.heroEyebrow) {
+    max-width: 420px;
+    margin: 18px 0 30px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 80%);
+  }
+
+  @include tablet-down {
+    padding: 0 32px;
+
+    h1,
+    .slideTitle {
+      font-size: 40px;
+    }
+  }
+
+  @include mobile-down {
+    align-self: flex-end;
+    padding: 0 20px 64px;
+
+    h1,
+    .slideTitle {
+      font-size: 34px;
+    }
+
+    > p:not(.heroEyebrow) {
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+  }
 }
 
-.next {
-  right: 12px;
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 75%);
+
+  &::before {
+    width: 28px;
+    height: 1px;
+    content: "";
+    background: currentcolor;
+  }
+}
+
+.slideCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  font-weight: 600;
+  color: #5c1229;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.2s, gap 0.2s;
+
+  &:hover {
+    gap: 14px;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+    transform: translateY(-2px);
+  }
+}
+
+.heroNav {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+
+  @include mobile-down {
+    display: none;
+  }
+}
+
+.heroArrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    color: #5c1229;
+    background: #fff;
+  }
 }
 
 .dots {
   position: absolute;
-  bottom: 18px;
+  bottom: 30px;
   left: 56px;
-  z-index: 3;
+  z-index: 4;
   display: flex;
-  gap: 6px;
+  gap: 8px;
 
   button {
-    width: 8px;
-    height: 8px;
+    position: relative;
+    width: 10px;
+    height: 4px;
     padding: 0;
-    background: rgb(255 255 255 / 45%);
+    overflow: hidden;
+    background: rgb(255 255 255 / 35%);
     border: 0;
-    border-radius: 4px;
+    border-radius: 2px;
     cursor: pointer;
-    transition: width 0.25s, background 0.25s;
+    transition: width 0.3s;
   }
 
   .dotActive {
-    width: 26px;
-    background: #fff;
+    width: 40px;
+    background: rgb(255 255 255 / 45%);
   }
 
   @include tablet-down {
@@ -212,8 +290,22 @@
   }
 
   @include mobile-down {
+    bottom: 28px;
     left: 20px;
   }
+}
+
+// faol nuqta to'lib boradi — keyingi slaydgacha vaqt
+.dotFill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left;
+  animation: fill 7s linear both;
+}
+
+.dotActive:not(:has(.dotFill)) {
+  background: #fff;
 }
 
 .side {
@@ -225,91 +317,244 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
   }
+
+  @include mobile-down {
+    gap: 10px;
+  }
 }
 
 .promo {
   position: relative;
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44%;
   min-height: 150px;
-  padding: 20px;
   overflow: hidden;
   color: var(--text-2);
   text-decoration: none;
   background: var(--accent-soft);
   border-radius: var(--radius-xl);
+  transition: box-shadow 0.25s;
 
   img {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 48%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  &:hover img {
-    transform: scale(1.05);
+  &:hover {
+    box-shadow: var(--shadow);
+
+    img {
+      transform: scale(1.06);
+    }
   }
 
   @include mobile-down {
-    min-height: 130px;
-    padding: 14px;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    min-height: 120px;
     border-radius: var(--radius-lg);
   }
 }
 
 .promoFree {
   background: var(--success-soft);
+
+  small {
+    color: var(--success) !important;
+  }
 }
 
 .promoText {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   gap: 4px;
-  max-width: 55%;
+  min-width: 0;
+  padding: 18px;
   font-size: 13px;
+
+  small {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
 
   b {
     font-family: var(--font-display);
     font-size: 20px;
+    font-weight: 600;
     line-height: 1.15;
     color: var(--text);
+    overflow-wrap: anywhere;
   }
 
   @include mobile-down {
+    padding: 12px;
+
     b {
       font-size: 16px;
     }
   }
 }
 
-// --- bo'limlar ---
+.promoMore {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 6px;
+  color: var(--accent);
+  background: var(--bg);
+  border-radius: 50%;
+  transition: transform 0.2s;
+
+  .promo:hover & {
+    transform: translateX(4px);
+  }
+}
+
+// ===================== ishonch lentasi =====================
+.trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+
+    & + li {
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    color: var(--accent);
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  b {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  @include desktop-down {
+    grid-template-columns: repeat(2, 1fr);
+
+    li:nth-child(3) {
+      border-left: 0;
+    }
+
+    li:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  @include mobile-down {
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 16px 12px;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+// ===================== bo'limlar =====================
 .section {
-  margin-top: 48px;
+  margin-top: 88px;
   scroll-margin-top: 140px;
 
   @include mobile-down {
-    margin-top: 36px;
+    margin-top: 56px;
+  }
+}
+
+.head {
+  margin-bottom: 24px;
+}
+
+.headCenter {
+  text-align: center;
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+
+  .head {
+    margin-bottom: 24px;
   }
 }
 
 .h2 {
-  margin-bottom: 16px;
-  font-size: 26px;
+  font-size: 34px;
+  line-height: 1.12;
 
   @include mobile-down {
-    font-size: 20px;
+    font-size: 26px;
   }
 }
 
+.lead {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  font-weight: 600;
+  color: var(--on-accent);
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: background 0.2s, gap 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    gap: 14px;
+    background: var(--accent-hover);
+    box-shadow: 0 12px 28px -10px var(--accent);
+  }
+}
+
+// --- jins ---
 .genders {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 20px;
 
   @include mobile-down {
     grid-template-columns: 1fr;
@@ -319,7 +564,7 @@
 
 .gender {
   position: relative;
-  height: 280px;
+  height: 420px;
   overflow: hidden;
   border-radius: var(--radius-xl);
 
@@ -327,19 +572,19 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   &:hover img {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 
   @include tablet-down {
-    height: 220px;
+    height: 300px;
   }
 
   @include mobile-down {
-    height: 160px;
+    height: 200px;
     border-radius: var(--radius-lg);
   }
 }
@@ -350,40 +595,279 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 60px 22px 20px;
+  padding: 90px 26px 24px;
   font-size: 14px;
-  color: rgb(255 255 255 / 82%);
-  background: linear-gradient(transparent, rgb(42 13 23 / 88%));
+  color: rgb(255 255 255 / 80%);
+  background: linear-gradient(transparent, rgb(42 13 23 / 85%));
 
   b {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 34px;
+    font-weight: 600;
     color: #fff;
+  }
+
+  @include mobile-down {
+    padding: 60px 20px 18px;
+
+    b {
+      font-size: 28px;
+    }
   }
 }
 
 .genderArrow {
   position: absolute;
-  right: 20px;
-  bottom: 22px;
+  right: 22px;
+  bottom: 26px;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  color: #7b1e3a;
-  background: #fff;
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 50%);
   border-radius: 50%;
-  transition: transform 0.2s;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
 
   .gender:hover & {
+    color: #5c1229;
+    background: #fff;
     transform: translateX(4px);
   }
 }
 
+// --- lekalo ichida ---
+.inside {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 56px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+
+  @include desktop-down {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 28px;
+  }
+
+  @include mobile-down {
+    padding: 28px 16px 32px;
+  }
+}
+
+.sheets {
+  position: relative;
+  height: 440px;
+
+  @include mobile-down {
+    height: 360px;
+  }
+}
+
+.sheet {
+  position: absolute;
+  overflow: hidden;
+  background: var(--paper-piece);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  b {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+}
+
+.sheetPattern {
+  top: 30px;
+  left: 50%;
+  z-index: 3;
+  width: 250px;
+  aspect-ratio: 3 / 4;
+  transform: translateX(-50%) rotate(-2deg);
+
+  @include mobile-down {
+    width: 210px;
+  }
+}
+
+.sheetSize {
+  top: 70px;
+  left: -4%;
+  z-index: 2;
+  width: 230px;
+  padding: 20px;
+  transform: rotate(-9deg);
+
+  table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 6px 4px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  tbody th {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  td {
+    color: var(--text-2);
+  }
+
+  @include mobile-down {
+    left: -2%;
+    width: 190px;
+    padding: 14px;
+  }
+}
+
+.sheetGuide {
+  top: 60px;
+  right: -4%;
+  z-index: 1;
+  width: 220px;
+  padding: 20px;
+  transform: rotate(8deg);
+
+  ol {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-2);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 2px 8px;
+    align-items: center;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--on-accent);
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    // matn o'rnidagi kulrang chiziqlar
+    i {
+      grid-column: 2;
+      height: 22px;
+      background:
+        linear-gradient(var(--border) 0 0) 0 4px / 100% 4px no-repeat,
+        linear-gradient(var(--border) 0 0) 0 12px / 70% 4px no-repeat;
+      border-radius: 2px;
+    }
+  }
+
+  @include mobile-down {
+    right: -2%;
+    width: 180px;
+    padding: 14px;
+  }
+}
+
+// hover — varaqlar yelpig'ichdek yoyiladi
+.sheets:hover {
+  .sheetSize {
+    transform: translateX(-16px) rotate(-12deg);
+  }
+
+  .sheetGuide {
+    transform: translateX(16px) rotate(11deg);
+  }
+
+  .sheetPattern {
+    transform: translateX(-50%) translateY(-8px) rotate(0deg);
+  }
+}
+
+.insideText {
+  .btnPrimary {
+    margin-top: 32px;
+  }
+}
+
+.insideList {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  margin: 28px 0 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 16px;
+  }
+
+  li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  b {
+    font-size: 16px;
+    color: var(--text);
+  }
+}
+
+.insideIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 14px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// --- fasllar ---
 .seasons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 20px;
 
   @include tablet-down {
     grid-template-columns: repeat(2, 1fr);
@@ -394,30 +878,31 @@
 .season {
   position: relative;
   display: block;
-  height: 200px;
+  height: 300px;
   overflow: hidden;
   text-decoration: none;
-  border-radius: var(--radius-lg);
-  transition: box-shadow 0.2s, transform 0.2s;
+  border-radius: var(--radius-xl);
+  transition: box-shadow 0.3s, transform 0.3s;
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   &:hover {
     box-shadow: var(--shadow);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
 
     img {
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
   }
 
   @include mobile-down {
-    height: 150px;
+    height: 180px;
+    border-radius: var(--radius-lg);
   }
 }
 
@@ -428,37 +913,39 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 2px;
-  padding: 18px 20px;
+  padding: 22px;
   font-size: 13px;
   color: rgb(255 255 255 / 85%);
-  background: linear-gradient(180deg, transparent 35%, rgb(28 12 18 / 75%));
+  background: linear-gradient(180deg, transparent 40%, rgb(28 12 18 / 78%));
 
   b {
-    font-size: 20px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
     color: #fff;
   }
 
   @include mobile-down {
-    padding: 12px 14px;
+    padding: 14px;
 
     b {
-      font-size: 17px;
+      font-size: 21px;
     }
   }
 }
 
 .seasonIcon {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 16px;
+  left: 16px;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  color: var(--accent);
-  background: rgb(255 255 255 / 90%);
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 55%);
   border-radius: 50%;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
 
   svg {
     width: 20px;
@@ -466,13 +953,15 @@
   }
 }
 
+// --- qanday ishlaydi ---
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 20px;
   padding: 0;
   margin: 0;
   list-style: none;
+  counter-reset: step;
 
   @include tablet-down {
     grid-template-columns: 1fr;
@@ -481,19 +970,25 @@
 
 .step {
   position: relative;
-  padding: 28px;
+  padding: 32px;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.25s, transform 0.25s;
+
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
 
   h3 {
-    margin: 16px 0 8px;
+    margin: 20px 0 8px;
     font-size: 19px;
   }
 
   p {
     font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--muted);
   }
 }
@@ -501,11 +996,11 @@
 .stepIcon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   color: var(--on-accent);
   background: var(--accent);
-  border-radius: var(--radius);
+  border-radius: 16px;
 
   svg {
     width: 24px;
@@ -515,55 +1010,166 @@
 
 .stepNum {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  top: 18px;
+  right: 26px;
   font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 700;
+  font-size: 56px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
   color: var(--accent-soft);
 }
 
-.stats {
+// --- sharhlar ---
+.sampleTag {
+  margin-bottom: 30px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-radius: 999px;
+}
+
+.reviews {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 48px;
+  gap: 20px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+
+  blockquote {
+    flex: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      font-size: 13px;
+    }
+
+    b {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    a:not(.reviewImg) {
+      overflow: hidden;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.quote {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  opacity: 0.25;
+}
+
+.reviewImg {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// --- raqamlar lentasi ---
+.stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 88px;
   overflow: hidden;
   color: #fff;
-  background: #7b1e3a; // brend lentasi — ikkala temada bir xil
+  background: radial-gradient(120% 160% at 0% 0%, #8c2747 0%, #6a1932 45%, #3d0c1c 100%); // ikkala temada bir xil
   border-radius: var(--radius-xl);
 
   div {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 28px 32px;
-    font-size: 15px;
-    color: rgb(255 255 255 / 85%);
+    flex-direction: column;
+    gap: 4px;
+    padding: 36px 32px;
+    font-size: 14px;
+    color: rgb(255 255 255 / 75%);
 
     & + div {
-      border-left: 1px solid rgb(255 255 255 / 15%);
+      border-left: 1px solid rgb(255 255 255 / 12%);
     }
   }
 
   b {
     font-family: var(--font-display);
-    font-size: 36px;
-    color: #fff;
-  }
-
-  svg {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
     color: #fff;
   }
 
   @include tablet-down {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
 
-    div + div {
-      border-top: 1px solid rgb(255 255 255 / 15%);
+    div:nth-child(3) {
       border-left: 0;
+    }
+
+    div:nth-child(n + 3) {
+      border-top: 1px solid rgb(255 255 255 / 12%);
+    }
+  }
+
+  @include mobile-down {
+    margin-top: 56px;
+
+    div {
+      padding: 24px 20px;
+    }
+
+    b {
+      font-size: 40px;
     }
   }
 }
@@ -571,6 +1177,26 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
   }
 }

@@ -8,12 +8,14 @@ import styles from "./ProductRail.module.scss";
 
 interface Props {
   title: string;
+  /** sarlavha ustidagi kichik yozuv */
+  eyebrow?: string;
   products: Product[];
   moreTo?: string;
 }
 
 /** Gorizontal aylanadigan mahsulotlar qatori (bosh sahifa, o'xshashlar) */
-export function ProductRail({ title, products, moreTo }: Props) {
+export function ProductRail({ title, eyebrow, products, moreTo }: Props) {
   const { t } = useI18n();
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -25,9 +27,12 @@ export function ProductRail({ title, products, moreTo }: Props) {
   if (products.length === 0) return null;
 
   return (
-    <section className={styles.rail}>
+    <section className={styles.rail} data-reveal>
       <header className={styles.head}>
-        <h2 className={styles.title}>{title}</h2>
+        <div>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 className={styles.title}>{title}</h2>
+        </div>
         <div className={styles.tools}>
           {moreTo && (
             <Link to={moreTo} className={styles.more}>

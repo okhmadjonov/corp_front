@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs/Breadcrumbs";
 import { Button, ButtonLink } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { ImageGallery } from "@/components/ImageGallery/ImageGallery";
+import { PatternSketch } from "@/components/PatternSketch/PatternSketch";
 import { ProductRail } from "@/components/ProductRail/ProductRail";
 import { SeasonIcon } from "@/components/SeasonIcon/SeasonIcon";
 import { useToast } from "@/components/Toast/toast";
@@ -190,6 +191,14 @@ export default function ProductPage() {
         <section>
           <h2 className={styles.h2}>{t("product.details")}</h2>
           <p className={styles.description}>{pick(p.description)}</p>
+
+          <h2 className={styles.h2}>{t("product.sketchTitle")}</h2>
+          <figure className={styles.sketch}>
+            <div className={styles.sketchPaper}>
+              <PatternSketch type={p.type} caption={p.sizeRange} />
+            </div>
+            <figcaption>{t("product.sketchNote")}</figcaption>
+          </figure>
         </section>
 
         <section>

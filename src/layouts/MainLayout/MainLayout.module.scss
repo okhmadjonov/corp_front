@@ -38,4 +38,42 @@
     border: 1px solid currentcolor;
     border-radius: 999px;
   }
+
+  > svg {
+    flex-shrink: 0;
+  }
+
+  @include mobile-down {
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: flex-start;
+    padding: 6px 12px;
+    font-size: 12px;
+    text-align: left;
+  }
+}
+
+.demoText {
+  @include mobile-down {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+}
+
+.demoBarOpen .demoText {
+  -webkit-line-clamp: unset;
+}
+
+// faqat mobilda
+.demoBar .demoMore {
+  display: none;
+  flex-shrink: 0;
+
+  @include mobile-down {
+    display: inline-block;
+  }
 }
