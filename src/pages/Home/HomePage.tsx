@@ -219,9 +219,9 @@ function Inside() {
 function Reviews() {
   const { t, pick } = useI18n();
   const list: { n: 1 | 2 | 3; name: string; city: string; product?: Product }[] = [
-    { n: 1, name: "Dilnoza", city: "Toshkent", product: findProduct("ayollar-gulli-uzun-koylak") },
-    { n: 2, name: "Nodira", city: "Samarqand", product: findProduct("qizcha-qizil-koylak") },
-    { n: 3, name: "Gulnora", city: "Farg'ona", product: findProduct("erkaklar-klassik-shim") },
+    { n: 1, name: "Eshbibi", city: "Toshkent", product: findProduct("ayollar-gulli-uzun-koylak") },
+    { n: 2, name: "Toshbibi", city: "Samarqand", product: findProduct("qizcha-qizil-koylak") },
+    { n: 3, name: "Jane Doe", city: "Farg'ona", product: findProduct("erkaklar-klassik-shim") },
   ];
   if (!isDemo() || list.some((r) => !r.product)) return null;
 
