@@ -22,9 +22,12 @@ export function useReveal() {
       },
       { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
     );
+    // shu effektga tegishli ro'yxat: effekt qayta ishga tushsa (StrictMode, remount) hammasi qaytadan kuzatiladi
+    const seen = new WeakSet<Element>();
     const scan = () =>
-      document.querySelectorAll("[data-reveal]:not([data-rv])").forEach((el) => {
-        el.setAttribute("data-rv", "");
+      document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
         io.observe(el);
       });
 
